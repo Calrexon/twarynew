@@ -19,10 +19,10 @@ const FEATURES = [
 ]
 
 const ENDPOINTS = [
-  { method: 'GET', path: '/v1/joke', label: 'Random Joke', color: '#39FF14' },
-  { method: 'GET', path: '/v1/fact', label: 'Fun Fact', color: '#FF6B35' },
-  { method: 'POST', path: '/v1/roast', label: 'Get Roasted', color: '#FF2079' },
-  { method: 'GET', path: '/v1/quote', label: 'Dev Quote', color: '#FFD700' },
+  { method: 'GET', path: '/api/joke', label: 'Random Joke', color: '#39FF14' },
+  { method: 'GET', path: '/api/fact', label: 'Fun Fact', color: '#FF6B35' },
+  { method: 'POST', path: '/api/roast', label: 'Get Roasted', color: '#FF2079' },
+  { method: 'GET', path: '/api/quote', label: 'Dev Quote', color: '#FFD700' },
 ]
 
 function StatBadge({ value, label }) {

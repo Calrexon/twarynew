@@ -67,7 +67,7 @@ export default function Contact() {
   const contacts = [
     { emoji: '📧', label: 'Email', value: FORMSUBMIT_EMAIL, href: `mailto:${FORMSUBMIT_EMAIL}`, color: '#FFD700', copyable: true },
     { emoji: '💬', label: 'Discord', value: 'discord.gg/twary', href: 'https://discord.gg/twary', color: '#39FF14' },
-    { emoji: '🐙', label: 'GitHub', value: 'github.com/twaryapi', href: 'https://github.com/twaryapi', color: '#000' },
+    { emoji: '🐙', label: 'GitHub', value: 'github.com/twaryapi', href: 'https://github.com/twaryapix', color: '#000' },
   ]
 
   const stagger = {

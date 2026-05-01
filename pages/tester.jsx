@@ -85,7 +85,7 @@ const ENDPOINTS = [
   { label: '/bible', path: '/api/bible', desc: 'Bible verses' },
 ]
 
-const BASE_URL = 'https://twaryapi-dusky.vercel.app'
+const BASE_URL = 'https://twaryapix.vercel.app'
 const SAMPLES = [
   'https://i.pravatar.cc/300?img=1',
   'https://i.pravatar.cc/300?img=12',

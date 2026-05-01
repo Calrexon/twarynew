@@ -28,7 +28,7 @@ const stagger = {
 };
 
 export default function Docs() {
-  const baseUrl = "https://twaryapi-dusky.vercel.app";
+  const baseUrl = "https://twaryapix.vercel.app";
   const [copiedIndex, setCopiedIndex] = useState(null);
 
   const copy = useCallback((text, index) => {
