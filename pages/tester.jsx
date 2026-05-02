@@ -21,19 +21,19 @@ const EFFECTS = [
 
 const OVERLAYS = [
   {
-    value: 'hitler', label: 'Hitler', endpoint: '/api/imgoverlay/hitler',
+    value: 'hitler', label: 'Hitler', endpoint: '/api/imagemanip/hitler',
     mode: 'single', params: ['avatar'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Hitler meme template', note: '140×140 avatar at position (46, 43)',
   },
   {
-    value: 'trash', label: 'Trash', endpoint: '/api/imgoverlay/trash',
+    value: 'trash', label: 'Trash', endpoint: '/api/imagemanip/trash',
     mode: 'single', params: ['avatar0'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Trash meme template', note: '140×140 avatar at position (480, 0)',
   },
   {
-    value: 'crush', label: 'Crush', endpoint: '/api/imgoverlay/crush',
+    value: 'crush', label: 'Crush', endpoint: '/api/imagemanip/crush',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -42,7 +42,7 @@ const OVERLAYS = [
     desc: 'Crush meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'hug', label: 'Hug', endpoint: '/api/imgoverlay/hug',
+    value: 'hug', label: 'Hug', endpoint: '/api/imagemanip/hug',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -51,7 +51,7 @@ const OVERLAYS = [
     desc: 'Hug meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'werebestie', label: 'Were Bestie', endpoint: '/api/imgoverlay/werebestie',
+    value: 'werebestie', label: 'Were Bestie', endpoint: '/api/imagemanip/werebestie',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -60,7 +60,7 @@ const OVERLAYS = [
     desc: 'Were Bestie meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'kitabestie', label: 'Kitabestie', endpoint: '/api/imgoverlay/kitabestie',
+    value: 'kitabestie', label: 'Kitabestie', endpoint: '/api/imagemanip/kitabestie',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -69,7 +69,7 @@ const OVERLAYS = [
     desc: 'Kitabestie meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'garbage', label: 'Garbage', endpoint: '/api/imgoverlay/garbage',
+    value: 'garbage', label: 'Garbage', endpoint: '/api/imagemanip/garbage',
     mode: 'single', params: ['avatar'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Garbage meme template', note: '250×250 avatar at position (55, 70)',
