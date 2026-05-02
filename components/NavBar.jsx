@@ -17,8 +17,17 @@ export default function NavBar() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+      document.body.style.touchAction = 'none'
+    } else {
+      document.body.style.overflow = ''
+      document.body.style.touchAction = ''
+    }
+    return () => { 
+      document.body.style.overflow = ''
+      document.body.style.touchAction = ''
+    }
   }, [menuOpen])
 
   const navItems = [
@@ -53,21 +62,15 @@ export default function NavBar() {
           height: 64 
         }}>
           <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-            <div style={{
-              background: '#FFD700', 
-              border: '3px solid #000', 
-              borderRadius: 8,
-              width: 36, 
-              height: 36, 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              fontWeight: 900, 
-              fontSize: '1rem', 
-              color: '#000', 
-              boxShadow: '3px 3px 0 #000',
-              fontFamily: "'Space Grotesk', sans-serif",
-            }}>T</div>
+            <img 
+              src="/pixie/pixlogo.png" 
+              alt="TwaryAPI Logo" 
+              style={{
+                width: 42, 
+                height: 42, 
+                objectFit: 'contain'
+              }} 
+            />
             <span style={{ 
               fontFamily: "'Space Grotesk', sans-serif", 
               fontWeight: 900, 
@@ -93,20 +96,27 @@ export default function NavBar() {
                   padding: '6px 16px',
                   border: isActive(item.path) ? '2px solid #000' : '2px solid transparent', 
                   borderRadius: 6,
-                  background: isActive(item.path) ? '#FFD700' : 'transparent',
+                  background: isActive(item.path) ? '#cffc5b' : 'transparent',
                   boxShadow: isActive(item.path) ? '2px 2px 0 #000' : 'none',
                   transition: 'all 0.15s',
                 }}
                 onMouseEnter={e => { 
                   e.currentTarget.style.border = '2px solid #000'
-                  e.currentTarget.style.background = '#FFD700'
+                  e.currentTarget.style.background = '#f61ca6'
                   e.currentTarget.style.boxShadow = '2px 2px 0 #000'
+                  e.currentTarget.style.color = '#fff'
                 }}
                 onMouseLeave={e => { 
                   if (!isActive(item.path)) {
                     e.currentTarget.style.border = '2px solid transparent'
                     e.currentTarget.style.background = 'transparent'
                     e.currentTarget.style.boxShadow = 'none'
+                    e.currentTarget.style.color = '#000'
+                  } else {
+                    e.currentTarget.style.border = '2px solid #000'
+                    e.currentTarget.style.background = '#cffc5b'
+                    e.currentTarget.style.boxShadow = '2px 2px 0 #000'
+                    e.currentTarget.style.color = '#000'
                   }
                 }}
               >{item.label}</a>
@@ -118,7 +128,7 @@ export default function NavBar() {
             className="hamburger-btn" 
             onClick={() => setMenuOpen(v => !v)} 
             style={{
-              background: '#FFD700', 
+              background: '#cffc5b', 
               border: '3px solid #000', 
               borderRadius: 6,
               width: 42, 
@@ -165,7 +175,7 @@ export default function NavBar() {
                 width: '80%', 
                 maxWidth: 320, 
                 height: '100vh',
-                background: '#fff', 
+                background: '#e5e5e5', 
                 borderLeft: '4px solid #000', 
                 zIndex: 960,
                 display: 'flex', 
@@ -187,7 +197,8 @@ export default function NavBar() {
                 <button 
                   onClick={() => setMenuOpen(false)} 
                   style={{
-                    background: '#FFD700', 
+                    background: '#f61ca6', 
+                    color: '#fff',
                     border: '2px solid #000', 
                     borderRadius: 6,
                     width: 36, 
@@ -209,9 +220,11 @@ export default function NavBar() {
                     color: '#000', 
                     textDecoration: 'none', 
                     padding: '1rem 0',
-                    borderBottom: '2px solid #eee', 
+                    borderBottom: '2px solid #000', 
                     display: 'flex', 
                     justifyContent: 'space-between',
+                    background: isActive(item.path) ? '#cffc5b' : 'transparent',
+                    paddingLeft: isActive(item.path) ? '10px' : '0',
                   }}
                 >
                   {item.label} <span>→</span>

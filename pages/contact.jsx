@@ -10,10 +10,10 @@ const FORMSUBMIT_EMAIL = 'reincalnatan@gmail.com'
 // ───────────────────────────────────────────────────────
 
 const CATEGORIES = [
-  { value: 'general',    label: 'General',    emoji: '💬',  color: '#FFD700' },
-  { value: 'bug',        label: 'Bug Report', emoji: '🐛',  color: '#FF2079' },
-  { value: 'suggestion', label: 'Suggestion', emoji: '💡',  color: '#FF6B35' },
-  { value: 'support',    label: 'Support',    emoji: '🎧',  color: '#39FF14' },
+  { value: 'general',    label: 'General',    emoji: '💬',  color: '#cffc5b' },
+  { value: 'bug',        label: 'Bug Report', emoji: '🐛',  color: '#f61ca6' },
+  { value: 'suggestion', label: 'Suggestion', emoji: '💡',  color: '#cffc5b' },
+  { value: 'support',    label: 'Support',    emoji: '🎧',  color: '#f61ca6' },
 ]
 
 export default function Contact() {
@@ -65,8 +65,8 @@ export default function Contact() {
   }, [])
 
   const contacts = [
-    { emoji: '📧', label: 'Email', value: FORMSUBMIT_EMAIL, href: `mailto:${FORMSUBMIT_EMAIL}`, color: '#FFD700', copyable: true },
-    { emoji: '💬', label: 'Discord', value: 'discord.gg/twary', href: 'https://discord.gg/twary', color: '#39FF14' },
+    { emoji: '📧', label: 'Email', value: FORMSUBMIT_EMAIL, href: `mailto:${FORMSUBMIT_EMAIL}`, color: '#cffc5b', copyable: true },
+    { emoji: '💬', label: 'Discord', value: 'discord.gg/twary', href: 'https://discord.gg/twary', color: '#f61ca6' },
     { emoji: '🐙', label: 'GitHub', value: 'github.com/twaryapi', href: 'https://github.com/twaryapix', color: '#000' },
   ]
 
@@ -87,40 +87,7 @@ export default function Contact() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap');
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { 
-          background: #FFFEF5; 
-          font-family: 'Space Grotesk', sans-serif; 
-          overflow-x: hidden;
-          padding-top: 64px;
-        }
-
-        a { text-decoration: none; color: inherit; }
-        button { background: none; border: none; cursor: pointer; font-family: inherit; }
-
-        .desktop-nav { display: flex !important; }
-        .hamburger-btn { display: none !important; }
-
-        @media (max-width: 768px) {
-          .desktop-nav { display: none !important; }
-          .hamburger-btn { display: flex !important; }
-        }
-
-        ::selection { background: #FFD700; color: #000; }
-
-        @keyframes floatBounce {
-          0%, 100% { transform: translateY(0px) rotate(-3deg); }
-          50% { transform: translateY(-14px) rotate(3deg); }
-        }
-        .float-deco { 
-          animation: floatBounce 3.5s ease-in-out infinite; 
-          pointer-events: none;
-        }
-      `}</style>
+      
 
       <NavBar />
       
@@ -137,19 +104,29 @@ export default function Contact() {
         }}>
           <div className="float-deco" style={{
             position: 'absolute', top: '5%', right: '5%', width: 80, height: 80,
-            background: '#FF6B35', border: '3px solid #000', borderRadius: '60% 40% 70% 30% / 50% 60% 40% 50%',
+            background: '#f61ca6', border: '3px solid #000', borderRadius: '60% 40% 70% 30% / 50% 60% 40% 50%',
             zIndex: 0,
           }} />
           <div className="float-deco" style={{
             position: 'absolute', bottom: '10%', left: '3%', width: 60, height: 60,
-            background: '#39FF14', border: '3px solid #000', borderRadius: '50%',
+            background: '#cffc5b', border: '3px solid #000', borderRadius: '50%',
             zIndex: 0, animationDelay: '1.2s',
           }} />
           <div className="float-deco" style={{
             position: 'absolute', top: '40%', right: '10%', width: 45, height: 45,
-            background: '#FF2079', border: '3px solid #000', borderRadius: 8,
+            background: '#000', border: '3px solid #f61ca6', borderRadius: 8,
             zIndex: 0, animationDelay: '0.7s',
           }} />
+
+          {/* Mascot Pixie 3 */}
+          <motion.div 
+            animate={{ rotate: [-10, 10, -10] }}
+            transition={{ repeat: Infinity, duration: 3 }}
+            className="contact-mascot"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/pixie/pix3.png" alt="pixie mascot" style={{ width: '100%' }} />
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -163,7 +140,7 @@ export default function Contact() {
               style={{
                 display: 'inline-block',
                 background: '#000', 
-                color: '#FFD700',
+                color: '#cffc5b',
                 fontWeight: 900, 
                 fontSize: '0.75rem', 
                 letterSpacing: '0.12em',
@@ -188,11 +165,11 @@ export default function Contact() {
               Get in
               <span style={{
                 display: 'inline-block',
-                background: '#FFD700', 
+                background: '#cffc5b', 
                 border: '3px solid #000',
                 borderRadius: 8, 
                 padding: '0 12px',
-                boxShadow: '4px 4px 0 #000',
+                boxShadow: '4px 4px 0 #f61ca6',
                 transform: 'rotate(-1deg)',
                 marginLeft: '0.5rem',
               }}>Touch</span>
@@ -282,7 +259,7 @@ export default function Contact() {
                         copyEmail()
                       }}
                       style={{
-                        background: '#FFD700',
+                        background: '#cffc5b',
                         border: '2px solid #000',
                         borderRadius: 6,
                         padding: '6px 10px',
@@ -303,7 +280,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     style={{
                       background: '#000',
-                      color: '#FFD700',
+                      color: '#cffc5b',
                       border: '2px solid #000',
                       borderRadius: 6,
                       padding: '6px 10px',
@@ -311,7 +288,7 @@ export default function Contact() {
                       fontWeight: 700,
                       fontSize: '0.7rem',
                       textDecoration: 'none',
-                      boxShadow: '2px 2px 0 #FFD700',
+                      boxShadow: '2px 2px 0 #f61ca6',
                       transition: 'all 0.15s',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -343,7 +320,7 @@ export default function Contact() {
               <span style={{
                 display: 'inline-block',
                 background: '#000',
-                color: '#FFD700',
+                color: '#cffc5b',
                 fontWeight: 900,
                 fontSize: '0.75rem',
                 letterSpacing: '0.12em',
@@ -613,7 +590,7 @@ export default function Contact() {
                     type="submit"
                     disabled={status === 'loading'}
                     style={{
-                      background: status === 'loading' ? '#ccc' : '#FFD700',
+                      background: status === 'loading' ? '#ccc' : '#cffc5b',
                       color: '#000',
                       border: '3px solid #000',
                       borderRadius: 8,
@@ -632,7 +609,7 @@ export default function Contact() {
                     onMouseEnter={e => {
                       if (status !== 'loading') {
                         e.currentTarget.style.transform = 'translate(-2px, -2px)'
-                        e.currentTarget.style.boxShadow = '6px 6px 0 #000'
+                        e.currentTarget.style.boxShadow = '6px 6px 0 #f61ca6'
                       }
                     }}
                     onMouseLeave={e => {
@@ -693,6 +670,27 @@ export default function Contact() {
             </form>
           </motion.div>
         </section>
+
+        <div className="mascot-container">
+          <motion.div
+            animate={{ 
+              y: [0, -15, 0],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ 
+              repeat: Infinity, 
+              duration: 5,
+              ease: "easeInOut"
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/pixie/pix1.png" 
+              alt="pixie mascot" 
+              style={{ width: 120, filter: 'drop-shadow(5px 5px 0 #000)' }} 
+            />
+          </motion.div>
+        </div>
 
         <Footer />
       </main>

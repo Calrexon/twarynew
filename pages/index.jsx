@@ -30,7 +30,7 @@ function StatBadge({ value, label }) {
     <motion.div 
       whileHover={{ rotate: -2, scale: 1.04 }} 
       style={{
-        background: '#FFD700', 
+        background: '#cffc5b', 
         border: '3px solid #000', 
         borderRadius: 12,
         boxShadow: '5px 5px 0 #000', 
@@ -88,128 +88,7 @@ export default function Home() {
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap');
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { 
-          background: #FFFEF5; 
-          font-family: 'Space Grotesk', sans-serif; 
-          overflow-x: hidden;
-          padding-top: 64px; /* Only navbar height */
-        }
-        a { text-decoration: none; color: inherit; }
-
-        .desktop-nav { display: flex !important; }
-        .hamburger-btn { display: none !important; }
-
-        @media (max-width: 768px) {
-          .desktop-nav { display: none !important; }
-          .hamburger-btn { display: flex !important; }
-        }
-
-        ::selection { background: #FFD700; color: #000; }
-
-        .ep-card {
-          border: 3px solid #000;
-          border-radius: 10px;
-          padding: 1rem 1.25rem;
-          cursor: pointer;
-          transition: all 0.15s;
-          background: #fff;
-        }
-        .ep-card.active, .ep-card:hover {
-          background: #FFD700;
-          box-shadow: 4px 4px 0 #000;
-          transform: translate(-2px,-2px);
-        }
-
-        .cta-primary {
-          background: #000;
-          color: #FFD700;
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 900;
-          font-size: clamp(0.9rem,3vw,1.05rem);
-          padding: 14px 32px;
-          border: 3px solid #000;
-          border-radius: 8px;
-          cursor: pointer;
-          box-shadow: 5px 5px 0 #FFD700;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          transition: all 0.15s;
-        }
-        .cta-primary:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 #FFD700; }
-        .cta-primary:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #FFD700; }
-
-        .cta-secondary {
-          background: #FFD700;
-          color: #000;
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 900;
-          font-size: clamp(0.9rem,3vw,1.05rem);
-          padding: 14px 32px;
-          border: 3px solid #000;
-          border-radius: 8px;
-          cursor: pointer;
-          box-shadow: 5px 5px 0 #000;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          transition: all 0.15s;
-        }
-        .cta-secondary:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 #000; }
-        .cta-secondary:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #000; }
-
-        .section-tag {
-          display: inline-block;
-          background: #000;
-          color: #FFD700;
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 900;
-          font-size: 0.75rem;
-          letter-spacing: 0.12em;
-          padding: 4px 14px;
-          border-radius: 4px;
-          margin-bottom: 1rem;
-        }
-
-        .card-brutalist {
-          background: #fff;
-          border: 3px solid #000;
-          border-radius: 14px;
-          box-shadow: 6px 6px 0 #000;
-          padding: 1.5rem;
-          transition: all 0.15s;
-        }
-        .card-brutalist:hover {
-          transform: translate(-3px,-3px);
-          box-shadow: 9px 9px 0 #000;
-        }
-
-        @keyframes floatBounce {
-          0%, 100% { transform: translateY(0px) rotate(-3deg); }
-          50% { transform: translateY(-14px) rotate(3deg); }
-        }
-        .float-deco { 
-          animation: floatBounce 3.5s ease-in-out infinite; 
-          pointer-events: none;
-        }
-
-        .method-badge {
-          font-family: 'Space Mono', monospace;
-          font-size: 0.7rem;
-          font-weight: 700;
-          padding: 2px 8px;
-          border-radius: 4px;
-          border: 2px solid #000;
-        }
-      `}</style>
-
+      
       <NavBar />
       
       <main>
@@ -226,19 +105,29 @@ export default function Home() {
           {/* Decorative blobs */}
           <div className="float-deco" style={{
             position: 'absolute', top: '8%', right: '4%', width: 100, height: 100,
-            background: '#FF6B35', border: '3px solid #000', borderRadius: '60% 40% 70% 30% / 50% 60% 40% 50%',
+            background: '#f61ca6', border: '3px solid #000', borderRadius: '60% 40% 70% 30% / 50% 60% 40% 50%',
             zIndex: 0,
           }} />
           <div className="float-deco" style={{
             position: 'absolute', bottom: '10%', left: '2%', width: 70, height: 70,
-            background: '#39FF14', border: '3px solid #000', borderRadius: '50%',
+            background: '#cffc5b', border: '3px solid #000', borderRadius: '50%',
             zIndex: 0, animationDelay: '1.2s',
           }} />
           <div className="float-deco" style={{
             position: 'absolute', top: '35%', right: '10%', width: 55, height: 55,
-            background: '#FF2079', border: '3px solid #000', borderRadius: 8,
+            background: '#000', border: '3px solid #f61ca6', borderRadius: 8,
             zIndex: 0, animationDelay: '0.7s',
           }} />
+
+          {/* Mascot Pixie 1 */}
+          <motion.div 
+            animate={{ y: [0, -10, 0] }}
+            transition={{ repeat: Infinity, duration: 3 }}
+            className="hero-mascot"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/pixie/pix1.png" alt="pixie mascot" style={{ width: '100%' }} />
+          </motion.div>
 
           <motion.div 
             variants={heroVariants} 
@@ -252,7 +141,7 @@ export default function Home() {
                 transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
                 style={{
                   display: 'inline-block',
-                  background: '#FFD700', 
+                  background: '#cffc5b', 
                   color: '#000',
                   fontWeight: 900, 
                   fontSize: '0.8rem', 
@@ -260,7 +149,7 @@ export default function Home() {
                   padding: '6px 18px', 
                   border: '2px solid #000', 
                   borderRadius: 6,
-                  boxShadow: '3px 3px 0 #000',
+                  boxShadow: '3px 3px 0 #f61ca6',
                 }}
               >
                 🎉 100% FREE · NO SIGN UP · OPEN SOURCE
@@ -280,7 +169,8 @@ export default function Home() {
               The API<br />
               <span style={{
                 display: 'inline-block',
-                background: '#FFD700', 
+                background: '#f61ca6', 
+                color: '#fff',
                 border: '4px solid #000',
                 borderRadius: 8, 
                 padding: '0 16px',
@@ -312,7 +202,7 @@ export default function Home() {
               display: 'inline-flex', 
               alignItems: 'center', 
               gap: 12,
-              boxShadow: '5px 5px 0 #FFD700', 
+              boxShadow: '5px 5px 0 #cffc5b', 
               maxWidth: 560,
             }}>
               <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>😂</span>
@@ -326,7 +216,7 @@ export default function Home() {
                   style={{ 
                     fontFamily: "'Space Mono', monospace", 
                     fontSize: 'clamp(0.7rem, 2.5vw, 0.85rem)', 
-                    color: '#FFD700', 
+                    color: '#cffc5b', 
                     margin: 0, 
                     fontWeight: 400 
                   }}
@@ -352,7 +242,7 @@ export default function Home() {
                 background: '#0D0D0D', 
                 border: '3px solid #000', 
                 borderRadius: 12,
-                boxShadow: '7px 7px 0 #000', 
+                boxShadow: '7px 7px 0 #f61ca6', 
                 overflow: 'hidden',
               }}>
                 <div style={{
@@ -364,7 +254,7 @@ export default function Home() {
                   background: '#1a1a1a',
                 }}>
                   <div style={{ display: 'flex', gap: 8 }}>
-                    {['#FF5F56', '#FFBD2E', '#27C93F'].map((c, i) => (
+                    {['#f61ca6', '#cffc5b', '#27C93F'].map((c, i) => (
                       <div key={i} style={{ width: 12, height: 12, borderRadius: '50%', background: c }} />
                     ))}
                   </div>
@@ -377,8 +267,8 @@ export default function Home() {
                     whileTap={{ scale: 0.92 }}
                     onClick={copy}
                     style={{
-                      background: copied ? '#39FF14' : '#FFD700', 
-                      color: '#000',
+                      background: copied ? '#cffc5b' : '#f61ca6', 
+                      color: copied ? '#000' : '#fff',
                       border: '2px solid #555', 
                       borderRadius: 5,
                       fontFamily: "'Space Grotesk', sans-serif", 
@@ -404,15 +294,15 @@ export default function Home() {
                   wordBreak: 'break-word',
                 }}>
                   <span style={{ color: '#999' }}>{'// No API key needed. Seriously.'}</span>{'\n'}
-                  <span style={{ color: '#79B8FF' }}>const</span>{' '}
+                  <span style={{ color: '#f61ca6' }}>const</span>{' '}
                   <span style={{ color: '#E4E4E4' }}>res</span>{' = '}
-                  <span style={{ color: '#F97583' }}>await</span>{' '}
+                  <span style={{ color: '#cffc5b' }}>await</span>{' '}
                   <span style={{ color: '#E4E4E4' }}>fetch</span>
-                  {'("'}<span style={{ color: '#9ECBFF' }}>https://api.twary.xyz/v1/joke</span>{'");\n'}
-                  <span style={{ color: '#79B8FF' }}>const</span>{' data = '}
-                  <span style={{ color: '#F97583' }}>await</span>{' res.'}
+                  {'("'}<span style={{ color: '#cffc5b' }}>https://api.twary.xyz/v1/joke</span>{'");\n'}
+                  <span style={{ color: '#f61ca6' }}>const</span>{' data = '}
+                  <span style={{ color: '#cffc5b' }}>await</span>{' res.'}
                   <span style={{ color: '#E4E4E4' }}>json</span>{'();\n\n'}
-                  <span style={{ color: '#79B8FF' }}>console</span>{'.'}
+                  <span style={{ color: '#f61ca6' }}>console</span>{'.'}
                   <span style={{ color: '#E4E4E4' }}>log</span>{'(data.joke);\n'}
                   <span style={{ color: '#999' }}>{'// "Why do Java devs wear glasses? Because they don\'t C#" 🥁'}</span>
                 </pre>
@@ -488,7 +378,7 @@ export default function Home() {
                 <div style={{
                   width: 56, 
                   height: 56, 
-                  background: '#FFD700',
+                  background: '#cffc5b',
                   border: '3px solid #000', 
                   borderRadius: 10, 
                   display: 'flex',
@@ -524,11 +414,11 @@ export default function Home() {
           borderBottom: '3px solid #000', 
           padding: 'clamp(3rem,8vw,5rem) 1.5rem' 
         }}>
-          <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative' }}>
             <div style={{ marginBottom: '2.5rem' }}>
               <span style={{ 
                 display: 'inline-block', 
-                background: '#FFD700', 
+                background: '#cffc5b', 
                 color: '#000', 
                 fontWeight: 900, 
                 fontSize: '0.75rem', 
@@ -547,6 +437,17 @@ export default function Home() {
                 Pick your weapon.
               </h2>
             </div>
+
+            {/* Mascot Pixie 2 */}
+            <motion.div 
+              animate={{ rotate: [-5, 5, -5] }}
+              transition={{ repeat: Infinity, duration: 4 }}
+              className="endpoint-mascot"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/pixie/pix2.png" alt="pixie mascot" style={{ width: '100%' }} />
+            </motion.div>
+
             <div style={{ 
               display: 'grid', 
               gridTemplateColumns: 'clamp(200px,35%,280px) 1fr', 
@@ -559,7 +460,7 @@ export default function Home() {
                     key={i} 
                     className={`ep-card ${activeEp === i ? 'active' : ''}`}
                     onClick={() => setActiveEp(i)}
-                    style={{ background: activeEp === i ? '#FFD700' : '#fff' }}
+                    style={{ background: activeEp === i ? '#cffc5b' : '#fff' }}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
@@ -602,7 +503,7 @@ export default function Home() {
                     border: '3px solid #555', 
                     borderRadius: 12,
                     padding: '1.5rem', 
-                    boxShadow: '6px 6px 0 #FFD700',
+                    boxShadow: '6px 6px 0 #cffc5b',
                   }}
                 >
                   <div style={{ 
@@ -615,12 +516,12 @@ export default function Home() {
                       fontFamily: "'Space Mono', monospace", 
                       fontWeight: 700, 
                       fontSize: '0.9rem',
-                      color: ENDPOINTS[activeEp].color,
+                      color: '#f61ca6',
                     }}>
                       {ENDPOINTS[activeEp].method} {ENDPOINTS[activeEp].path}
                     </span>
                     <span style={{
-                      background: '#39FF14', 
+                      background: '#cffc5b', 
                       color: '#000', 
                       fontWeight: 900, 
                       fontSize: '0.7rem',
@@ -662,9 +563,9 @@ export default function Home() {
             gap: '1.25rem' 
           }}>
             {[
-              { text: '"Used this for a hackathon. Won first place. Coincidence? I think not."', name: 'Alex K.', role: 'Hackathon Champion 🏆', color: '#FFD700' },
-              { text: '"Finally an API that doesn\'t require me to give my email, phone, and blood type."', name: 'Sam R.', role: 'Privacy Enjoyer 🕵️', color: '#39FF14' },
-              { text: '"I integrated this in 4 minutes. My boss thought I was a genius. He still doesn\'t know."', name: 'Jordan M.', role: 'Certified Giga Dev 💪', color: '#FF6B35' },
+              { text: '"Used this for a hackathon. Won first place. Coincidence? I think not."', name: 'Alex K.', role: 'Hackathon Champion 🏆', color: '#cffc5b' },
+              { text: '"Finally an API that doesn\'t require me to give my email, phone, and blood type."', name: 'Sam R.', role: 'Privacy Enjoyer 🕵️', color: '#f61ca6' },
+              { text: '"I integrated this in 4 minutes. My boss thought I was a genius. He still doesn\'t know."', name: 'Jordan M.', role: 'Certified Giga Dev 💪', color: '#000' },
             ].map((t, i) => (
               <motion.div key={i}
                 initial={{ opacity: 0, y: 20 }} 
@@ -716,7 +617,7 @@ export default function Home() {
             style={{
               maxWidth: 1100, 
               margin: '0 auto',
-              background: '#FFD700', 
+              background: '#cffc5b', 
               border: '4px solid #000', 
               borderRadius: 16,
               boxShadow: '8px 8px 0 #000', 
@@ -736,7 +637,7 @@ export default function Home() {
               right: -20, 
               width: 100, 
               height: 100,
-              background: '#FF2079', 
+              background: '#f61ca6', 
               border: '3px solid #000', 
               borderRadius: '50%', 
               opacity: 0.4,
@@ -747,8 +648,8 @@ export default function Home() {
               left: 20, 
               width: 70, 
               height: 70,
-              background: '#39FF14', 
-              border: '3px solid #000', 
+              background: '#000', 
+              border: '3px solid #cffc5b', 
               borderRadius: 8, 
               opacity: 0.4, 
               animationDelay: '1s',
@@ -774,14 +675,14 @@ export default function Home() {
             }}>
               <a href="/docs" style={{
                 background: '#000', 
-                color: '#FFD700',
+                color: '#cffc5b',
                 fontFamily: "'Space Grotesk', sans-serif", 
                 fontWeight: 900, 
                 fontSize: '1rem',
                 padding: '14px 32px', 
                 border: '3px solid #000', 
                 borderRadius: 8,
-                boxShadow: '5px 5px 0 #FF2079', 
+                boxShadow: '5px 5px 0 #f61ca6', 
                 cursor: 'pointer', 
                 textDecoration: 'none',
                 display: 'inline-flex', 
@@ -791,16 +692,39 @@ export default function Home() {
               }}
               onMouseEnter={e => { 
                 e.currentTarget.style.transform = 'translate(-3px,-3px)'
-                e.currentTarget.style.boxShadow = '8px 8px 0 #FF2079'
+                e.currentTarget.style.boxShadow = '8px 8px 0 #f61ca6'
+                e.currentTarget.style.color = '#fff'
               }}
               onMouseLeave={e => { 
                 e.currentTarget.style.transform = ''
-                e.currentTarget.style.boxShadow = '5px 5px 0 #FF2079'
+                e.currentTarget.style.boxShadow = '5px 5px 0 #f61ca6'
+                e.currentTarget.style.color = '#cffc5b'
               }}
               >Read the Docs →</a>
             </div>
           </motion.div>
         </section>
+
+        <div className="mascot-container">
+          <motion.div
+            animate={{ 
+              y: [0, -15, 0],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ 
+              repeat: Infinity, 
+              duration: 5,
+              ease: "easeInOut"
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/pixie/pix3.png" 
+              alt="pixie mascot" 
+              style={{ width: 120, filter: 'drop-shadow(5px 5px 0 #000)' }} 
+            />
+          </motion.div>
+        </div>
 
         <Footer />
       </main>

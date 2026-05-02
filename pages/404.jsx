@@ -32,38 +32,7 @@ export default function Custom404() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap');
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { 
-          background: #FFFEF5; 
-          font-family: 'Space Grotesk', sans-serif; 
-          overflow-x: hidden;
-          padding-top: 64px;
-        }
-
-        .cta-primary {
-          background: #000;
-          color: #FFD700;
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 900;
-          font-size: 1rem;
-          padding: 14px 32px;
-          border: 3px solid #000;
-          border-radius: 8px;
-          cursor: pointer;
-          box-shadow: 5px 5px 0 #FF2079;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          transition: all 0.15s;
-        }
-        .cta-primary:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 #FF2079; }
-        .cta-primary:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #FF2079; }
-      `}</style>
-
+      
       <NavBar />
       
       <main>
@@ -104,7 +73,7 @@ export default function Custom404() {
                   top: '10%',
                   right: '-10%',
                   fontSize: 'clamp(2rem, 8vw, 4rem)',
-                  background: '#FFD700',
+                  background: '#cffc5b',
                   border: '3px solid #000',
                   borderRadius: '50%',
                   width: '1.5em',
@@ -118,6 +87,16 @@ export default function Custom404() {
                 ❓
               </motion.span>
             </h1>
+
+            {/* Mascot Pixie 2 */}
+            <motion.div 
+              animate={{ y: [0, -20, 0] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+              className="err-mascot"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/pixie/pix2.png" alt="pixie mascot" style={{ width: '100%' }} />
+            </motion.div>
 
             <h2 style={{
               fontFamily: "'Space Grotesk', sans-serif",
@@ -140,7 +119,7 @@ export default function Custom404() {
             }}>
               This page doesn't exist. Don't worry, we're teleporting you back home in{' '}
               <span style={{ 
-                color: '#FF2079', 
+                color: '#f61ca6', 
                 fontFamily: "'Space Mono', monospace",
                 background: '#000',
                 padding: '2px 10px',
@@ -156,6 +135,27 @@ export default function Custom404() {
             </a>
           </motion.div>
         </section>
+
+        <div className="mascot-container">
+          <motion.div
+            animate={{ 
+              y: [0, -15, 0],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ 
+              repeat: Infinity, 
+              duration: 5,
+              ease: "easeInOut"
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/pixie/pix4.png" 
+              alt="pixie mascot" 
+              style={{ width: 120, filter: 'drop-shadow(5px 5px 0 #000)' }} 
+            />
+          </motion.div>
+        </div>
 
         <Footer />
       </main>

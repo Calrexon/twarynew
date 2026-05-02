@@ -17,19 +17,15 @@ export default function Footer() {
         gap: '1rem' 
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{
-            background: '#FFD700', 
-            border: '2px solid #FFD700', 
-            borderRadius: 6,
-            width: 32, 
-            height: 32, 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            fontWeight: 900, 
-            fontSize: '0.9rem', 
-            color: '#000',
-          }}>T</div>
+          <img 
+            src="/pixie/pixlogo.png" 
+            alt="TwaryAPI Logo" 
+            style={{
+              width: 36, 
+              height: 36, 
+              objectFit: 'contain'
+            }} 
+          />
           <span style={{ 
             fontFamily: "'Space Grotesk', sans-serif", 
             fontWeight: 900, 
@@ -53,7 +49,7 @@ export default function Footer() {
                 color: '#999',
                 transition: 'color 0.15s',
               }}
-              onMouseEnter={e => e.currentTarget.style.color = '#FFD700'}
+              onMouseEnter={e => e.currentTarget.style.color = '#f61ca6'}
               onMouseLeave={e => e.currentTarget.style.color = '#999'}
             >{l}</a>
           ))}

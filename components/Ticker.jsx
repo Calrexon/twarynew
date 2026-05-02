@@ -5,7 +5,7 @@ export default function Ticker() {
   
   return (
     <div style={{
-      background: '#FFD700',
+      background: '#cffc5b',
       overflow: 'hidden',
       borderTop: '3px solid #000',
       borderBottom: '3px solid #000',
@@ -29,7 +29,7 @@ export default function Ticker() {
           <span 
             key={i}
             style={{ 
-              fontSize: '0.8rem', 
+              fontSize: 'clamp(0.6rem, 2vw, 0.8rem)', 
               fontWeight: 900, 
               color: '#000', 
               letterSpacing: '0.08em', 

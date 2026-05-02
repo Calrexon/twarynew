@@ -1,0 +1,1071 @@
+{/* ============================================================
+    TWARY API — Complete Documentation
+    Built with MDX · Compatible with Nextra / Mintlify / Fumadocs
+    ============================================================ */}
+
+
+
+# Twary API Documentation
+
+> A free, open, and blazing-fast REST API built with Next.js 14 — serving random quotes,
+> Indonesian jokes, image overlays, image manipulation effects, and more.
+> All endpoints are **GET-only**, **CORS-enabled**, and return clean JSON (or raw PNG for image endpoints).
+
+---
+
+## Base URL
+
+```
+https://your-domain.vercel.app
+```
+
+Replace `your-domain` with your actual deployment URL. All endpoints below are relative to this base.
+
+---
+
+## Quick Overview
+
+| Category | Endpoints |
+|---|---|
+| **Text / Quotes** | `/api/bible`, `/api/quoteid`, `/api/quotedaily`, `/api/gombal` |
+| **Fun / Humor** | `/api/jokereceh`, `/api/jomokimg`, `/api/papkitsu` |
+| **Image Manipulation** | `/api/imgmanip` |
+| **Image Overlays** | `/api/imagemanip/crush`, `/api/imagemanip/garbage`, `/api/imagemanip/trash`, `/api/imagemanip/hug`, `/api/imagemanip/kitabestie`, `/api/imagemanip/werebestie`, `/api/imagemanip/hitler` |
+
+---
+
+## Global Response Format
+
+All **text/JSON endpoints** return the following shape:
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/<endpoint>",
+  "method": "GET",
+  "data": { ... }
+}
+```
+
+**Image endpoints** (`/api/imgmanip` and all `/api/imagemanip/*`) return a raw `image/png` binary directly — no JSON wrapper.
+
+---
+
+## Common Query Parameter
+
+### `count` (optional)
+
+All text/JSON endpoints accept a `?count=N` query parameter that returns multiple results at once.
+
+- **Default:** `1`
+- **Type:** integer
+- When `count` is 1, `data` is a single object.
+- When `count` > 1, `data` becomes an **array** of objects.
+
+```bash
+# Single result (default)
+GET /api/bible
+
+# Multiple results
+GET /api/bible?count=3
+```
+
+---
+
+## Text & Quote Endpoints
+
+---
+
+### `/api/bible`
+
+Returns a random **Biblical / Christian inspirational quote**.
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of quotes to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    author: string   // Name of the person quoted
+    quotes: string   // The quote text
+  } | Array<{ author: string; quotes: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/bible"
+```
+
+#### Example Response
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/bible",
+  "method": "GET",
+  "data": {
+    "author": "Yesaya 41:10",
+    "quotes": "Janganlah takut, sebab Aku menyertai engkau, janganlah bimbang, sebab Aku ini Allahmu."
+  }
+}
+```
+
+#### Multiple Results
+
+```bash
+curl "https://your-domain.vercel.app/api/bible?count=2"
+```
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/bible",
+  "method": "GET",
+  "data": [
+    { "author": "Mazmur 23:1", "quotes": "TUHAN adalah gembalaku..." },
+    { "author": "Yohanes 3:16", "quotes": "Karena begitu besar kasih Allah..." }
+  ]
+}
+```
+
+---
+
+### `/api/quoteid`
+
+Returns a random **Indonesian quote** with author attribution.
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of quotes to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    author: string
+    quotes: string
+  } | Array<{ author: string; quotes: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/quoteid"
+```
+
+#### Example Response
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/quoteid",
+  "method": "GET",
+  "data": {
+    "author": "Chairil Anwar",
+    "quotes": "Aku ingin hidup seribu tahun lagi."
+  }
+}
+```
+
+---
+
+### `/api/quotedaily`
+
+Returns a random **daily motivational quote**.
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of quotes to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    quotedaily: string
+  } | Array<{ quotedaily: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/quotedaily"
+```
+
+#### Example Response
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/quotedaily",
+  "method": "GET",
+  "data": {
+    "quotedaily": "Mulailah dari mana kamu berada. Gunakan apa yang kamu punya. Lakukan apa yang kamu bisa."
+  }
+}
+```
+
+---
+
+### `/api/gombal`
+
+Returns a random **Indonesian pick-up line (gombal)** — cheesy romantic one-liners.
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of pick-up lines to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    gombal_wrd: string
+  } | Array<{ gombal_wrd: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/gombal"
+```
+
+#### Example Response
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/gombal",
+  "method": "GET",
+  "data": {
+    "gombal_wrd": "Hari minggu itu weekend, tapi kalau cinta aku ke kamu tuh will never end."
+  }
+}
+```
+
+---
+
+## Fun / Humor Endpoints
+
+---
+
+### `/api/jokereceh`
+
+Returns a random **Indonesian "receh" (cheesy) joke** — corny, pun-style humor.
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of jokes to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    jokerecehl: string
+  } | Array<{ jokerecehl: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/jokereceh"
+```
+
+#### Example Response
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/jokereceh",
+  "method": "GET",
+  "data": {
+    "jokerecehl": "Barusan saya ke apotek beli obat tidur, pas pulang saya bawa nya pelan pelan, takut obatnya bangun xixixi"
+  }
+}
+```
+
+---
+
+### `/api/jomokimg`
+
+Returns a random **GIF/image URL** (animated meme/reaction images from Tenor).
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of image URLs to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    image_url: string   // Direct GIF or image URL
+  } | Array<{ image_url: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/jomokimg"
+```
+
+#### Example Response
+
+```json
+{
+  "status": 200,
+  "end_point": "/api/jomokimg",
+  "method": "GET",
+  "data": {
+    "image_url": "https://tenor.com/bgD33VDFqZ9.gif"
+  }
+}
+```
+
+---
+
+### `/api/papkitsu`
+
+Returns a random **"papkitsu" image URL** — a curated collection of cute/aesthetic images.
+
+**Method:** `GET`  
+**Returns:** JSON
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `count` | integer | No | `1` | Number of image URLs to return |
+
+#### Response Schema
+
+```typescript
+{
+  status: number
+  end_point: string
+  method: "GET"
+  data: {
+    image_url: string
+  } | Array<{ image_url: string }>
+}
+```
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/papkitsu"
+```
+
+---
+
+## Image Manipulation Endpoints
+
+These endpoints accept an image URL and return a **processed PNG image directly** — no JSON, just raw binary image data.
+
+---
+
+### `/api/imgmanip`
+
+Apply a visual effect to any remote image.
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `url` | string (URL) | **Yes** | — | URL of the image to process |
+| `effect` | string | No | `grayscale` | Effect to apply (see table below) |
+
+#### Available Effects
+
+| Effect | Description |
+|---|---|
+| `grayscale` | Converts image to black & white |
+| `blur` | Applies a soft blur (radius 5) |
+| `flip` | Flips the image vertically |
+| `flop` | Mirrors the image horizontally |
+| `negate` | Inverts all colors |
+| `sepia` | Applies a warm brownish sepia tone |
+| `rotate90` | Rotates 90° clockwise |
+| `rotate180` | Rotates 180° |
+| `pixelate` | Pixelates the image (mosaic style) |
+
+#### Example Request
+
+```bash
+# Apply grayscale
+curl "https://your-domain.vercel.app/api/imgmanip?url=https://example.com/photo.jpg&effect=grayscale" \
+  --output result.png
+
+# Apply sepia
+curl "https://your-domain.vercel.app/api/imgmanip?url=https://example.com/photo.jpg&effect=sepia" \
+  --output result.png
+```
+
+#### Error Responses
+
+```json
+// Missing url param
+{
+  "status": 400,
+  "error": "Missing required query param: url",
+  "example": "/api/imgmanip?url=https://example.com/image.jpg&effect=grayscale",
+  "available_effects": ["grayscale", "blur", "flip", "flop", "negate", "sepia", "rotate90", "rotate180", "pixelate"]
+}
+
+// Invalid effect
+{
+  "status": 400,
+  "error": "Unknown effect \"rainbow\"",
+  "available_effects": ["grayscale", "blur", ...]
+}
+```
+
+---
+
+## Image Overlay Endpoints
+
+These endpoints composite user-provided avatar images onto pre-designed templates. They all return a raw `image/png` image.
+
+---
+
+### `/api/imagemanip/crush`
+
+Places your avatar and a target person's image onto a **"crush"** meme template.
+
+**Canvas size:** 600 × 873 px
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the main user's avatar (shown in the circle) |
+| `target` | string (URL) | **Yes** | URL of the crush's image (shown on the main panel) |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/crush?avatar=https://example.com/me.png&target=https://example.com/crush.png" \
+  --output crush.png
+```
+
+---
+
+### `/api/imagemanip/garbage`
+
+Places an avatar into a **"garbage"** meme template (circular crop).
+
+**Canvas size:** 600 × 600 px
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the avatar image |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/garbage?avatar=https://example.com/avatar.png" \
+  --output garbage.png
+```
+
+---
+
+### `/api/imagemanip/trash`
+
+Composites an avatar onto a **"trash"** template with a blur effect applied to the avatar.
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+> The avatar is resized to 483×483 px and blurred before being composited onto the template.
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar0` | string (URL) | **Yes** | URL of the avatar image |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/trash?avatar0=https://example.com/avatar.png" \
+  --output trash.png
+```
+
+---
+
+### `/api/imagemanip/hug`
+
+Generates a **hug** meme — places two avatars side by side in circular frames on a hug template.
+
+**Canvas size:** 250 × 232 px
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the first person's avatar (left circle) |
+| `target` | string (URL) | **Yes** | URL of the second person's avatar (right circle) |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/hug?avatar=https://example.com/me.png&target=https://example.com/friend.png" \
+  --output hug.png
+```
+
+---
+
+### `/api/imagemanip/kitabestie`
+
+Places two avatars into a **"kita bestie"** (we're besties) friendship template with circular frames.
+
+**Canvas size:** 736 × 752 px
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the first person's avatar (left circle) |
+| `target` | string (URL) | **Yes** | URL of the second person's avatar (right circle) |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/kitabestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \
+  --output kitabestie.png
+```
+
+---
+
+### `/api/imagemanip/werebestie`
+
+Same layout as `kitabestie` but uses a different **"we're bestie"** template artwork.
+
+**Canvas size:** 736 × 752 px
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the first person's avatar (left circle) |
+| `target` | string (URL) | **Yes** | URL of the second person's avatar (right circle) |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/werebestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \
+  --output werebestie.png
+```
+
+---
+
+### `/api/imagemanip/hitler`
+
+Composites a small avatar onto a specific meme template. Avatar is resized to **140×140 px**.
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the avatar image |
+
+#### Example Request
+
+```bash
+curl "https://your-domain.vercel.app/api/imagemanip/hitler?avatar=https://example.com/avatar.png" \
+  --output result.png
+```
+
+---
+
+## Error Handling
+
+All endpoints follow consistent error responses:
+
+| Status Code | Meaning |
+|---|---|
+| `200` | Success |
+| `400` | Bad Request — missing or invalid parameter |
+| `405` | Method Not Allowed — only GET is supported |
+| `500` | Internal Server Error — template missing, image fetch failed, etc. |
+
+**Error response shape (JSON endpoints):**
+
+```json
+{
+  "status": 400,
+  "end_point": "/api/<endpoint>",
+  "error": "Human-readable error message"
+}
+```
+
+**Image endpoint errors** also return JSON with the same shape even though the success response is binary.
+
+---
+
+## Discord Bot Integration
+
+This section shows you exactly how to wire up every Twary API endpoint into a **Discord.js v14** bot.
+
+### Prerequisites
+
+```bash
+npm install discord.js axios node-fetch
+```
+
+### Bot Setup
+
+```js
+// bot.js
+import { Client, GatewayIntentBits, EmbedBuilder, AttachmentBuilder } from 'discord.js'
+import axios from 'axios'
+
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
+})
+
+const BASE_URL = 'https://your-domain.vercel.app'
+
+client.once('ready', () => {
+  console.log(`✅ Bot online as ${client.user.tag}`)
+})
+
+client.login('YOUR_BOT_TOKEN')
+```
+
+---
+
+### Using Text / Quote Endpoints in Discord
+
+All text endpoints work the same way — fetch JSON, pull the data field, send an embed.
+
+```js
+// ── Bible Quote ─────────────────────────────────────────────
+async function cmdBible(message) {
+  const { data } = await axios.get(`${BASE_URL}/api/bible`)
+  const quote = data.data
+
+  const embed = new EmbedBuilder()
+    .setColor('#FFD700')
+    .setTitle('✝️ Bible Quote')
+    .setDescription(`> ${quote.quotes}`)
+    .setFooter({ text: quote.author })
+
+  message.reply({ embeds: [embed] })
+}
+
+// ── Indonesian Quote ─────────────────────────────────────────
+async function cmdQuoteid(message) {
+  const { data } = await axios.get(`${BASE_URL}/api/quoteid`)
+  const quote = data.data
+
+  const embed = new EmbedBuilder()
+    .setColor('#4CAF50')
+    .setTitle('💬 Quote of the Moment')
+    .setDescription(`> ${quote.quotes}`)
+    .setFooter({ text: `— ${quote.author}` })
+
+  message.reply({ embeds: [embed] })
+}
+
+// ── Daily Quote ──────────────────────────────────────────────
+async function cmdQuoteDaily(message) {
+  const { data } = await axios.get(`${BASE_URL}/api/quotedaily`)
+
+  const embed = new EmbedBuilder()
+    .setColor('#2196F3')
+    .setTitle('🌅 Daily Motivation')
+    .setDescription(data.data.quotedaily)
+
+  message.reply({ embeds: [embed] })
+}
+
+// ── Gombal (Pick-up Line) ────────────────────────────────────
+async function cmdGombal(message) {
+  const { data } = await axios.get(`${BASE_URL}/api/gombal`)
+
+  const embed = new EmbedBuilder()
+    .setColor('#E91E63')
+    .setTitle('💘 Gombal of the Day')
+    .setDescription(data.data.gombal_wrd)
+
+  message.reply({ embeds: [embed] })
+}
+
+// ── Joke Receh ───────────────────────────────────────────────
+async function cmdJoke(message) {
+  const { data } = await axios.get(`${BASE_URL}/api/jokereceh`)
+
+  const embed = new EmbedBuilder()
+    .setColor('#FF9800')
+    .setTitle('😂 Joke Receh')
+    .setDescription(data.data.jokerecehl)
+
+  message.reply({ embeds: [embed] })
+}
+
+// ── Jomok Image ──────────────────────────────────────────────
+async function cmdJomok(message) {
+  const { data } = await axios.get(`${BASE_URL}/api/jomokimg`)
+  const imgUrl = data.data.image_url
+
+  const embed = new EmbedBuilder()
+    .setColor('#9C27B0')
+    .setTitle('🎭 Random Meme')
+    .setImage(imgUrl)
+
+  message.reply({ embeds: [embed] })
+}
+```
+
+---
+
+### Using Image Manipulation in Discord
+
+Image endpoints return **binary PNG data**, so we pipe them as file attachments.
+
+```js
+// ── Generic helper: fetch image as buffer ────────────────────
+async function fetchImageAsBuffer(url) {
+  const response = await axios.get(url, { responseType: 'arraybuffer' })
+  return Buffer.from(response.data)
+}
+
+// ── Image Effect (imgmanip) ──────────────────────────────────
+// Usage: !effect <effect_name> <image_url>
+async function cmdEffect(message, args) {
+  const effect = args[0] || 'grayscale'
+  const imageUrl = args[1]
+
+  if (!imageUrl) {
+    return message.reply('❌ Usage: `!effect <effect> <image_url>`\nEffects: grayscale, blur, flip, flop, negate, sepia, rotate90, rotate180, pixelate')
+  }
+
+  await message.channel.sendTyping()
+
+  const apiUrl = `${BASE_URL}/api/imgmanip?url=${encodeURIComponent(imageUrl)}&effect=${effect}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: `${effect}.png` })
+  message.reply({ files: [attachment] })
+}
+```
+
+---
+
+### Using Image Overlays in Discord
+
+All overlay endpoints need avatar URLs. The cleanest approach is getting the user's Discord avatar URL.
+
+```js
+// ── Helper: get Discord avatar URL ──────────────────────────
+function getAvatarUrl(user) {
+  return user.displayAvatarURL({ extension: 'png', size: 256 })
+}
+
+// ── Crush ────────────────────────────────────────────────────
+// Usage: !crush @someone
+async function cmdCrush(message) {
+  const target = message.mentions.users.first()
+  if (!target) return message.reply('❌ Mention someone! Usage: `!crush @user`')
+
+  await message.channel.sendTyping()
+
+  const avatarUrl = encodeURIComponent(getAvatarUrl(message.author))
+  const targetUrl = encodeURIComponent(getAvatarUrl(target))
+
+  const apiUrl = `${BASE_URL}/api/imagemanip/crush?avatar=${avatarUrl}&target=${targetUrl}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'crush.png' })
+
+  const embed = new EmbedBuilder()
+    .setColor('#FF69B4')
+    .setTitle(`💕 ${message.author.username} has a crush on ${target.username}!`)
+    .setImage('attachment://crush.png')
+
+  message.reply({ embeds: [embed], files: [attachment] })
+}
+
+// ── Garbage ──────────────────────────────────────────────────
+// Usage: !garbage [@someone]  (defaults to author if no mention)
+async function cmdGarbage(message) {
+  await message.channel.sendTyping()
+
+  const targetUser = message.mentions.users.first() || message.author
+  const avatarUrl = encodeURIComponent(getAvatarUrl(targetUser))
+
+  const apiUrl = `${BASE_URL}/api/imagemanip/garbage?avatar=${avatarUrl}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'garbage.png' })
+
+  const embed = new EmbedBuilder()
+    .setColor('#795548')
+    .setTitle(`🗑️ ${targetUser.username} is garbage lol`)
+    .setImage('attachment://garbage.png')
+
+  message.reply({ embeds: [embed], files: [attachment] })
+}
+
+// ── Trash ────────────────────────────────────────────────────
+// Usage: !trash [@someone]
+async function cmdTrash(message) {
+  await message.channel.sendTyping()
+
+  const targetUser = message.mentions.users.first() || message.author
+  const avatarUrl = encodeURIComponent(getAvatarUrl(targetUser))
+
+  const apiUrl = `${BASE_URL}/api/imagemanip/trash?avatar0=${avatarUrl}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'trash.png' })
+  message.reply({ files: [attachment] })
+}
+
+// ── Hug ──────────────────────────────────────────────────────
+// Usage: !hug @someone
+async function cmdHug(message) {
+  const target = message.mentions.users.first()
+  if (!target) return message.reply('❌ Mention someone! Usage: `!hug @user`')
+
+  await message.channel.sendTyping()
+
+  const avatarUrl = encodeURIComponent(getAvatarUrl(message.author))
+  const targetUrl = encodeURIComponent(getAvatarUrl(target))
+
+  const apiUrl = `${BASE_URL}/api/imagemanip/hug?avatar=${avatarUrl}&target=${targetUrl}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'hug.png' })
+
+  const embed = new EmbedBuilder()
+    .setColor('#FF8C00')
+    .setTitle(`🤗 ${message.author.username} hugs ${target.username}!`)
+    .setImage('attachment://hug.png')
+
+  message.reply({ embeds: [embed], files: [attachment] })
+}
+
+// ── Kita Bestie ──────────────────────────────────────────────
+// Usage: !kitabestie @someone
+async function cmdKitabestie(message) {
+  const target = message.mentions.users.first()
+  if (!target) return message.reply('❌ Mention your bestie! Usage: `!kitabestie @user`')
+
+  await message.channel.sendTyping()
+
+  const avatarUrl = encodeURIComponent(getAvatarUrl(message.author))
+  const targetUrl = encodeURIComponent(getAvatarUrl(target))
+
+  const apiUrl = `${BASE_URL}/api/imagemanip/kitabestie?avatar=${avatarUrl}&target=${targetUrl}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'kitabestie.png' })
+
+  const embed = new EmbedBuilder()
+    .setColor('#F06292')
+    .setTitle(`👯 ${message.author.username} & ${target.username} are besties!`)
+    .setImage('attachment://kitabestie.png')
+
+  message.reply({ embeds: [embed], files: [attachment] })
+}
+
+// ── Were Bestie ──────────────────────────────────────────────
+// Usage: !werebestie @someone
+async function cmdWerebestie(message) {
+  const target = message.mentions.users.first()
+  if (!target) return message.reply('❌ Mention your bestie! Usage: `!werebestie @user`')
+
+  await message.channel.sendTyping()
+
+  const avatarUrl = encodeURIComponent(getAvatarUrl(message.author))
+  const targetUrl = encodeURIComponent(getAvatarUrl(target))
+
+  const apiUrl = `${BASE_URL}/api/imagemanip/werebestie?avatar=${avatarUrl}&target=${targetUrl}`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'werebestie.png' })
+  message.reply({ files: [attachment] })
+}
+```
+
+---
+
+### Wiring Everything Together
+
+Here's a complete command router to plug all the above functions into your bot:
+
+```js
+// ── Command Router ───────────────────────────────────────────
+client.on('messageCreate', async (message) => {
+  if (message.author.bot) return
+  if (!message.content.startsWith('!')) return
+
+  const [rawCmd, ...args] = message.content.slice(1).trim().split(/\s+/)
+  const cmd = rawCmd.toLowerCase()
+
+  try {
+    if (cmd === 'bible')       return await cmdBible(message)
+    if (cmd === 'quoteid')     return await cmdQuoteid(message)
+    if (cmd === 'quotedaily')  return await cmdQuoteDaily(message)
+    if (cmd === 'gombal')      return await cmdGombal(message)
+    if (cmd === 'joke')        return await cmdJoke(message)
+    if (cmd === 'jomok')       return await cmdJomok(message)
+    if (cmd === 'effect')      return await cmdEffect(message, args)
+    if (cmd === 'crush')       return await cmdCrush(message)
+    if (cmd === 'garbage')     return await cmdGarbage(message)
+    if (cmd === 'trash')       return await cmdTrash(message)
+    if (cmd === 'hug')         return await cmdHug(message)
+    if (cmd === 'kitabestie')  return await cmdKitabestie(message)
+    if (cmd === 'werebestie')  return await cmdWerebestie(message)
+  } catch (err) {
+    console.error(`[Command: ${cmd}] Error:`, err.message)
+    message.reply('❌ Something went wrong. Please try again later.')
+  }
+})
+```
+
+---
+
+### Discord Bot Command Reference
+
+| Command | Description | Usage |
+|---|---|---|
+| `!bible` | Random Bible quote | `!bible` |
+| `!quoteid` | Random Indonesian quote | `!quoteid` |
+| `!quotedaily` | Daily motivation | `!quotedaily` |
+| `!gombal` | Cheesy pick-up line | `!gombal` |
+| `!joke` | Indonesian receh joke | `!joke` |
+| `!jomok` | Random meme/GIF | `!jomok` |
+| `!effect <fx> <url>` | Apply image effect | `!effect blur https://...` |
+| `!crush @user` | Crush meme with two avatars | `!crush @someone` |
+| `!garbage [@user]` | Garbage meme | `!garbage @someone` |
+| `!trash [@user]` | Trash meme | `!trash @someone` |
+| `!hug @user` | Hug meme with two avatars | `!hug @someone` |
+| `!kitabestie @user` | Kita bestie meme | `!kitabestie @someone` |
+| `!werebestie @user` | We're bestie meme | `!werebestie @someone` |
+
+---
+
+### Pro Tip: Using `/api/imgmanip` on a Mentioned User's Avatar
+
+```js
+// Apply a sepia filter on someone's avatar
+async function cmdSepia(message) {
+  const target = message.mentions.users.first() || message.author
+  const avatarUrl = getAvatarUrl(target) // plain, un-encoded
+
+  await message.channel.sendTyping()
+
+  const apiUrl = `${BASE_URL}/api/imgmanip?url=${encodeURIComponent(avatarUrl)}&effect=sepia`
+  const buffer = await fetchImageAsBuffer(apiUrl)
+
+  const attachment = new AttachmentBuilder(buffer, { name: 'sepia.png' })
+  message.reply({
+    content: `✨ ${target.username} in sepia:`,
+    files: [attachment]
+  })
+}
+```
+
+---
+
+## Notes & Tips
+
+**URL Encoding** — Always `encodeURIComponent()` when passing image URLs as query parameters. The API handles both encoded and plain URLs, but encoding is the safer choice.
+
+**CORS** — All endpoints return `Access-Control-Allow-Origin: *`, so they're safe to call from any frontend or bot environment.
+
+**Caching** — Image overlay and manipulation responses include `Cache-Control: public, max-age=3600`. Caching proxies or CDN layers in front of your API will automatically cache generated images for 1 hour per unique URL.
+
+**Rate Limiting** — No built-in rate limiting on the API itself. If you expose the API publicly, consider adding a rate limiter at the Next.js middleware level or via Vercel's Edge Config.
+
+**Template Assets** — The overlay endpoints depend on template images stored in `public/assets/`. Ensure these files are committed and deployed alongside the code.
+
+---
+
+*Documentation for Twary API — built with Next.js 14 · Images processed with Sharp & Canvas*

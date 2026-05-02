@@ -21,19 +21,19 @@ const EFFECTS = [
 
 const OVERLAYS = [
   {
-    value: 'hitler', label: 'Hitler', endpoint: '/api/imagemanip/hitler',
+    value: 'hitler', label: 'Hitler', endpoint: '/api/imgoverlay/hitler',
     mode: 'single', params: ['avatar'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Hitler meme template', note: '140×140 avatar at position (46, 43)',
   },
   {
-    value: 'trash', label: 'Trash', endpoint: '/api/imagemanip/trash',
+    value: 'trash', label: 'Trash', endpoint: '/api/imgoverlay/trash',
     mode: 'single', params: ['avatar0'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Trash meme template', note: '140×140 avatar at position (480, 0)',
   },
   {
-    value: 'crush', label: 'Crush', endpoint: '/api/imagemanip/crush',
+    value: 'crush', label: 'Crush', endpoint: '/api/imgoverlay/crush',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -42,7 +42,7 @@ const OVERLAYS = [
     desc: 'Crush meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'hug', label: 'Hug', endpoint: '/api/imagemanip/hug',
+    value: 'hug', label: 'Hug', endpoint: '/api/imgoverlay/hug',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -51,7 +51,7 @@ const OVERLAYS = [
     desc: 'Hug meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'werebestie', label: 'Were Bestie', endpoint: '/api/imagemanip/werebestie',
+    value: 'werebestie', label: 'Were Bestie', endpoint: '/api/imgoverlay/werebestie',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -60,7 +60,7 @@ const OVERLAYS = [
     desc: 'Were Bestie meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'kitabestie', label: 'Kitabestie', endpoint: '/api/imagemanip/kitabestie',
+    value: 'kitabestie', label: 'Kitabestie', endpoint: '/api/imgoverlay/kitabestie',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -69,7 +69,7 @@ const OVERLAYS = [
     desc: 'Kitabestie meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'garbage', label: 'Garbage', endpoint: '/api/imagemanip/garbage',
+    value: 'garbage', label: 'Garbage', endpoint: '/api/imgoverlay/garbage',
     mode: 'single', params: ['avatar'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Garbage meme template', note: '250×250 avatar at position (55, 70)',
@@ -188,7 +188,7 @@ function SimpleTab() {
             onClick={() => runEp(ep, i)}
             disabled={loading}
             style={{
-              background: activeEp === i ? '#FFD700' : '#fff',
+              background: activeEp === i ? '#cffc5b' : '#fff',
               border: '3px solid #000',
               borderRadius: 10,
               padding: '0.75rem 1rem',
@@ -210,7 +210,7 @@ function SimpleTab() {
             }}>
               <span style={{ 
                 background: '#000', 
-                color: '#FFD700', 
+                color: '#cffc5b', 
                 padding: '2px 8px', 
                 borderRadius: 4, 
                 fontSize: '0.7rem',
@@ -298,8 +298,8 @@ function SimpleTab() {
                 padding: '4px 10px',
                 borderRadius: 4,
                 border: '2px solid #000',
-                background: isOk ? '#39FF14' : status === 'TIMEOUT' ? '#FFD700' : '#FF2079',
-                color: '#000',
+                background: isOk ? '#cffc5b' : status === 'TIMEOUT' ? '#f61ca6' : '#FF2079',
+                color: isOk ? '#000' : '#fff',
               }}>
                 {status}
               </span>
@@ -309,7 +309,7 @@ function SimpleTab() {
               disabled={!respData}
               style={{
                 background: respData ? '#000' : '#ccc',
-                color: respData ? '#FFD700' : '#888',
+                color: respData ? '#cffc5b' : '#888',
                 border: '2px solid #000',
                 borderRadius: 6,
                 padding: '6px 14px',
@@ -344,7 +344,7 @@ function SimpleTab() {
                   width: 40,
                   height: 40,
                   border: '3px solid #ddd',
-                  borderTopColor: '#FFD700',
+                  borderTopColor: '#cffc5b',
                   borderRadius: '50%',
                 }}
               />
@@ -489,7 +489,7 @@ function EffectTab() {
       }}>
         <span style={{
           background: '#000',
-          color: '#FFD700',
+          color: '#cffc5b',
           padding: '2px 8px',
           borderRadius: 4,
           fontSize: '0.7rem',
@@ -1459,60 +1459,7 @@ export default function Tester() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap');
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { 
-          background: #FFFEF5; 
-          font-family: 'Space Grotesk', sans-serif; 
-          overflow-x: hidden;
-          padding-top: 64px;
-        }
-
-        .desktop-nav { display: flex !important; }
-        .hamburger-btn { display: none !important; }
-
-        @media (max-width: 768px) {
-          .desktop-nav { display: none !important; }
-          .hamburger-btn { display: flex !important; }
-        }
-
-        .json-key    { color: #FFD700; font-weight: 700; }
-        .json-string { color: #39FF14; }
-        .json-number { color: #FF6B35; }
-        .json-bool   { color: #FF2079; }
-        .json-null   { color: #999; }
-
-        ::selection { background: #FFD700; color: #000; }
-
-        .tab-btn {
-          flex: 1;
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 900;
-          font-size: 0.9rem;
-          padding: 0.75rem 1rem;
-          background: #fff;
-          color: #000;
-          border: 3px solid #000;
-          cursor: pointer;
-          transition: all 0.15s;
-          box-shadow: 3px 3px 0 #000;
-        }
-        .tab-btn:first-child { border-radius: 8px 0 0 8px; }
-        .tab-btn:last-child { border-radius: 0 8px 8px 0; }
-        .tab-btn:hover { background: #f0f0f0; }
-        .tab-active {
-          background: #FFD700 !important;
-          transform: translate(-2px,-2px);
-          box-shadow: 5px 5px 0 #000;
-        }
-
-        @media (max-width: 600px) {
-          .tab-btn { font-size: 0.75rem; padding: 0.6rem 0.5rem; }
-        }
-      `}</style>
+      
 
       <NavBar />
       
@@ -1536,7 +1483,7 @@ export default function Tester() {
               style={{
                 display: 'inline-block',
                 background: '#000', 
-                color: '#FFD700',
+                color: '#cffc5b',
                 fontWeight: 900, 
                 fontSize: '0.75rem', 
                 letterSpacing: '0.12em',
@@ -1561,7 +1508,8 @@ export default function Tester() {
               Try the API
               <span style={{
                 display: 'inline-block',
-                background: '#FFD700', 
+                background: '#f61ca6', 
+                color: '#fff',
                 border: '3px solid #000',
                 borderRadius: 8, 
                 padding: '0 12px',
@@ -1570,6 +1518,16 @@ export default function Tester() {
                 marginLeft: '0.5rem',
               }}>Live</span>
             </h1>
+
+            {/* Mascot Pixie 6 */}
+            <motion.div 
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+              className="tester-mascot"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/pixie/pix6.png" alt="pixie mascot" style={{ width: '100%' }} />
+            </motion.div>
 
             <p style={{
               fontFamily: "'Space Grotesk', sans-serif",
@@ -1623,6 +1581,27 @@ export default function Tester() {
             </motion.div>
           </AnimatePresence>
         </section>
+
+        <div className="mascot-container">
+          <motion.div
+            animate={{ 
+              y: [0, -15, 0],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ 
+              repeat: Infinity, 
+              duration: 5,
+              ease: "easeInOut"
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/pixie/pix2.png" 
+              alt="pixie mascot" 
+              style={{ width: 120, filter: 'drop-shadow(5px 5px 0 #000)' }} 
+            />
+          </motion.div>
+        </div>
 
         <Footer />
       </main>
