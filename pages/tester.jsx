@@ -1392,7 +1392,7 @@ function OverlayTab() {
                 <img 
                   src={result} 
                   alt="result" 
-                  style={{ width: 150, height: 150, borderRadius: 8, border: '2px solid #ddd', objectFit: 'cover' }} 
+                  style={{ maxWidth: '100%', maxHeight: 300, width: 'auto', borderRadius: 8, border: '2px solid #ddd', objectFit: 'contain' }} 
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                     e.currentTarget.parentElement.innerHTML += '<div style="color: #FF2079; font-size: 0.7rem; font-weight: 600;">Error</div>'

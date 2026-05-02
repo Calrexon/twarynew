@@ -1,5 +1,12 @@
-import { createCanvas, loadImage } from 'canvas'
+import { createCanvas, loadImage, registerFont } from 'canvas'
 import path from 'path'
+
+const fontPath = path.join(process.cwd(), 'public', 'assets', 'Roboto-Bold.ttf')
+try {
+  registerFont(fontPath, { family: 'Roboto', weight: 'bold' })
+} catch (error) {
+  console.warn('Failed to load font:', error)
+}
 
 const ENDPOINT = '/api/imagemanip/ship'
 const templatePath = path.join(process.cwd(), 'public', 'assets', 'ship.png')
@@ -41,7 +48,7 @@ const CONFIG = {
     width: 73.2,
     height: 41.1,
     fontSize: 32,
-    fontFamily: 'sans-serif',
+    fontFamily: 'Roboto, sans-serif',
     fontWeight: 'bold',
     color: '#e0dbddff',
     textAlign: 'center',
