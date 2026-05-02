@@ -28,7 +28,7 @@ https://twaryapix.vercel.app/
 | **Text / Quotes** | `/api/bible`, `/api/quoteid`, `/api/quotedaily`, `/api/gombal` |
 | **Fun / Humor** | `/api/jokereceh`, `/api/jomokimg`, `/api/papkitsu` |
 | **Image Manipulation** | `/api/imgmanip` |
-| **Image Overlays** | `/api/imagemanip/crush`, `/api/imagemanip/garbage`, `/api/imagemanip/trash`, `/api/imagemanip/hug`, `/api/imagemanip/kitabestie`, `/api/imagemanip/werebestie`, `/api/imagemanip/hitler` |
+| **Image Overlays** | `/api/imagemanip/crush`, `/api/imagemanip/garbage`, `/api/imagemanip/trash`, `/api/imagemanip/hug`, `/api/imagemanip/kitabestie`, `/api/imagemanip/werebestie`, `/api/imagemanip/hitler`, `/api/imagemanip/ship` |
 
 ---
 
@@ -655,6 +655,32 @@ Composites a small avatar onto a specific meme template. Avatar is resized to **
 ```bash
 curl "https://twaryapix.vercel.app//api/imagemanip/hitler?avatar=https://example.com/avatar.png" \
   --output result.png
+```
+
+---
+
+### `/api/imagemanip/ship`
+
+ composites two avatars into a "shipping" (joining two characters/people) template, and you can add love percentage on it on the last url if u guys want a love calculator.
+
+**Canvas size:** 752 × 752 px
+
+**Method:** `GET`  
+**Returns:** `image/png`
+
+#### Query Parameters
+
+| Param | Type | Required | Description |
+|---|---|---|---|
+| `avatar` | string (URL) | **Yes** | URL of the first person's avatar (left circle) |
+| `target` | string (URL) | **Yes** | URL of the second person's avatar (right circle) |
+| `percentage` | string | **No** | Love percentage (1-100), "random", or empty to randomize. Or delete the &percentage- to hide percentage. |
+
+#### Example Request
+
+```bash
+curl "https://twaryapix.vercel.app//api/imagemanip/ship?avatar=https://example.com/avatar.png&target=https://example.com/target.png&percentage=80" \
+  --output ship.png
 ```
 
 ---

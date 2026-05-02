@@ -74,6 +74,16 @@ const OVERLAYS = [
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Garbage meme template', note: '250×250 avatar at position (55, 70)',
   },
+  {
+    value: 'ship', label: 'Ship', endpoint: '/api/imagemanip/ship',
+    mode: 'dual', params: ['avatar', 'target', 'percentage'],
+    inputs: [
+      { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
+      { label: 'Target URL', placeholder: 'https://example.com/target.jpg' },
+      { label: 'Percentage', placeholder: '1-100, "random", or empty to hide', optional: true, type: 'text' },
+    ],
+    desc: 'Love meter with ships', note: '73×41 image at (691, 99). Use single image for self-ship.',
+  }
 ]
 
 const ENDPOINTS = [
@@ -930,7 +940,7 @@ function OverlayTab() {
     setError('')
   }, [])
 
-  const allFilled = selOv.params.every(p => ovUrls[p]?.trim())
+  const allFilled = selOv.params.every((p, i) => selOv.inputs[i].optional ? true : !!ovUrls[p]?.trim())
 
   const run = useCallback(() => {
     if (!allFilled) return
@@ -939,7 +949,10 @@ function OverlayTab() {
     setResult(null)
     setError('')
     
-    const qs = selOv.params.map(p => `${p}=${encodeURIComponent(ovUrls[p].trim())}`).join('&')
+    const qs = selOv.params
+      .filter(p => ovUrls[p]?.trim())
+      .map(p => `${p}=${encodeURIComponent(ovUrls[p].trim())}`)
+      .join('&')
     const apiUrl = `${BASE_URL}${selOv.endpoint}?${qs}`
     
     const img = new Image()
@@ -963,7 +976,7 @@ function OverlayTab() {
     img.src = apiUrl
   }, [selOv, ovUrls, allFilled])
 
-  const filledUrls = selOv.params.map(p => ovUrls[p]).filter(Boolean)
+  const filledUrls = selOv.params.filter((p, i) => (!selOv.inputs[i].type || selOv.inputs[i].type === 'url') && ovUrls[p]?.trim()).map(p => ovUrls[p])
 
   const copyUrl = useCallback(() => {
     if (!result) return
@@ -1007,7 +1020,7 @@ function OverlayTab() {
           fontWeight: 700,
         }}>GET</span>
         <code style={{ color: '#000' }}>
-          {selOv.endpoint}?{selOv.params.map(p => `${p}={URL}`).join('&')}
+          {selOv.endpoint}?{selOv.params.filter((p, i) => !selOv.inputs[i].optional).map(p => `${p}={URL}`).join('&')}
         </code>
       </div>
 
@@ -1111,7 +1124,7 @@ function OverlayTab() {
                 letterSpacing: '0.05em',
               }}>{inp.label}</label>
               <input 
-                type="url" 
+                type={inp.type || "url"} 
                 placeholder={inp.placeholder}
                 value={ovUrls[param] || ''} 
                 onChange={e => setUrl(param, e.target.value)}
@@ -1130,74 +1143,78 @@ function OverlayTab() {
                   boxShadow: '2px 2px 0 #000',
                 }}
               />
-              <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '0.75rem', fontWeight: 600, color: '#555' }}>Examples:</span>
-                {SAMPLES.map((s, si) => (
-                  <button 
-                    key={si} 
-                    onClick={() => setUrl(param, s)}
-                    style={{
-                      background: ovUrls[param] === s ? '#FFD700' : '#000',
-                      color: ovUrls[param] === s ? '#000' : '#FFD700',
-                      border: '2px solid #000',
-                      borderRadius: 6,
-                      padding: '6px 14px',
-                      fontFamily: "'Space Grotesk', sans-serif",
-                      fontWeight: 700,
-                      fontSize: '0.75rem',
-                      cursor: 'pointer',
-                      boxShadow: ovUrls[param] === s ? '4px 4px 0 #000' : '2px 2px 0 #FFD700',
-                      transform: ovUrls[param] === s ? 'translate(-2px, -2px)' : 'none',
-                      transition: 'all 0.15s',
-                    }}
-                    onMouseEnter={e => {
-                      if (ovUrls[param] !== s) {
-                        e.currentTarget.style.background = '#FFD700'
-                        e.currentTarget.style.color = '#000'
-                        e.currentTarget.style.transform = 'translate(-2px, -2px)'
-                        e.currentTarget.style.boxShadow = '4px 4px 0 #000'
-                      }
-                    }}
-                    onMouseLeave={e => {
-                      if (ovUrls[param] !== s) {
-                        e.currentTarget.style.background = '#000'
-                        e.currentTarget.style.color = '#FFD700'
-                        e.currentTarget.style.transform = 'none'
-                        e.currentTarget.style.boxShadow = '2px 2px 0 #FFD700'
-                      }
-                    }}
-                  >
-                    Avatar {si + 1}
-                  </button>
-                ))}
-              </div>
-
-              {ovUrls[param]?.trim() && (
-                <div style={{ marginTop: '0.75rem' }}>
-                  <div style={{
-                    width: 60,
-                    height: 60,
-                    background: '#f0f0f0',
-                    border: '2px solid #000',
-                    borderRadius: 8,
-                    overflow: 'hidden',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    position: 'relative'
-                  }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src={ovUrls[param]} 
-                      alt="preview" 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none'
-                        e.currentTarget.parentElement.innerHTML = '<div style="color: #FF2079; font-size: 0.6rem; font-weight: 700; text-align: center;">Error</div>'
-                      }}
-                    />
+              {(!inp.type || inp.type === 'url') && (
+                <>
+                  <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '0.75rem', fontWeight: 600, color: '#555' }}>Examples:</span>
+                    {SAMPLES.map((s, si) => (
+                      <button 
+                        key={si} 
+                        onClick={() => setUrl(param, s)}
+                        style={{
+                          background: ovUrls[param] === s ? '#FFD700' : '#000',
+                          color: ovUrls[param] === s ? '#000' : '#FFD700',
+                          border: '2px solid #000',
+                          borderRadius: 6,
+                          padding: '6px 14px',
+                          fontFamily: "'Space Grotesk', sans-serif",
+                          fontWeight: 700,
+                          fontSize: '0.75rem',
+                          cursor: 'pointer',
+                          boxShadow: ovUrls[param] === s ? '4px 4px 0 #000' : '2px 2px 0 #FFD700',
+                          transform: ovUrls[param] === s ? 'translate(-2px, -2px)' : 'none',
+                          transition: 'all 0.15s',
+                        }}
+                        onMouseEnter={e => {
+                          if (ovUrls[param] !== s) {
+                            e.currentTarget.style.background = '#FFD700'
+                            e.currentTarget.style.color = '#000'
+                            e.currentTarget.style.transform = 'translate(-2px, -2px)'
+                            e.currentTarget.style.boxShadow = '4px 4px 0 #000'
+                          }
+                        }}
+                        onMouseLeave={e => {
+                          if (ovUrls[param] !== s) {
+                            e.currentTarget.style.background = '#000'
+                            e.currentTarget.style.color = '#FFD700'
+                            e.currentTarget.style.transform = 'none'
+                            e.currentTarget.style.boxShadow = '2px 2px 0 #FFD700'
+                          }
+                        }}
+                      >
+                        Avatar {si + 1}
+                      </button>
+                    ))}
                   </div>
-                </div>
+
+                  {ovUrls[param]?.trim() && (
+                    <div style={{ marginTop: '0.75rem' }}>
+                      <div style={{
+                        width: 60,
+                        height: 60,
+                        background: '#f0f0f0',
+                        border: '2px solid #000',
+                        borderRadius: 8,
+                        overflow: 'hidden',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        position: 'relative'
+                      }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img 
+                          src={ovUrls[param]} 
+                          alt="preview" 
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none'
+                            e.currentTarget.parentElement.innerHTML = '<div style="color: #FF2079; font-size: 0.6rem; font-weight: 700; text-align: center;">Error</div>'
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )
@@ -1432,8 +1449,8 @@ function OverlayTab() {
                 <td style={{ padding: '0.5rem', borderBottom: i < selOv.params.length - 1 ? '1px solid #ddd' : 'none' }}>
                   <code style={{ color: '#000' }}>{p}</code>
                 </td>
-                <td style={{ padding: '0.5rem', borderBottom: i < selOv.params.length - 1 ? '1px solid #ddd' : 'none' }}>string</td>
-                <td style={{ padding: '0.5rem', borderBottom: i < selOv.params.length - 1 ? '1px solid #ddd' : 'none' }}>✓</td>
+                <td style={{ padding: '0.5rem', borderBottom: i < selOv.params.length - 1 ? '1px solid #ddd' : 'none' }}>{selOv.inputs[i].type || 'string'}</td>
+                <td style={{ padding: '0.5rem', borderBottom: i < selOv.params.length - 1 ? '1px solid #ddd' : 'none' }}>{selOv.inputs[i].optional ? '–' : '✓'}</td>
                 <td style={{ padding: '0.5rem', borderBottom: i < selOv.params.length - 1 ? '1px solid #ddd' : 'none' }}>
                   {selOv.inputs[i]?.label}
                 </td>
