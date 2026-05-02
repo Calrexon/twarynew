@@ -42,7 +42,12 @@ export default function Docs() {
         </div>
 
         {/* MDX Content wrapper */}
-        <section style={{ maxWidth: 1100, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
+        <motion.section 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          style={{ maxWidth: 1100, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}
+        >
           <div className="prose prose-slate max-w-none lg:prose-lg" style={{ 
             background: '#fff',
             border: '3px solid #000',
@@ -52,7 +57,7 @@ export default function Docs() {
           }}>
             <TwaryDocs />
           </div>
-        </section>
+        </motion.section>
 
         <Footer />
       </main>

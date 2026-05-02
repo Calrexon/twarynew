@@ -16,7 +16,7 @@
 ## Base URL
 
 ```
-https://your-domain.vercel.app
+https://twaryapix.vercel.app/
 ```
 
 Replace `your-domain` with your actual deployment URL. All endpoints below are relative to this base.
@@ -106,7 +106,7 @@ Returns a random **Biblical / Christian inspirational quote**.
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/bible"
+curl "https://twaryapix.vercel.app//api/bible"
 ```
 
 #### Example Response
@@ -126,7 +126,7 @@ curl "https://your-domain.vercel.app/api/bible"
 #### Multiple Results
 
 ```bash
-curl "https://your-domain.vercel.app/api/bible?count=2"
+curl "https://twaryapix.vercel.app//api/bible?count=2"
 ```
 
 ```json
@@ -173,7 +173,7 @@ Returns a random **Indonesian quote** with author attribution.
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/quoteid"
+curl "https://twaryapix.vercel.app//api/quoteid"
 ```
 
 #### Example Response
@@ -221,7 +221,7 @@ Returns a random **daily motivational quote**.
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/quotedaily"
+curl "https://twaryapix.vercel.app//api/quotedaily"
 ```
 
 #### Example Response
@@ -268,7 +268,7 @@ Returns a random **Indonesian pick-up line (gombal)** — cheesy romantic one-li
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/gombal"
+curl "https://twaryapix.vercel.app//api/gombal"
 ```
 
 #### Example Response
@@ -319,7 +319,7 @@ Returns a random **Indonesian "receh" (cheesy) joke** — corny, pun-style humor
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/jokereceh"
+curl "https://twaryapix.vercel.app//api/jokereceh"
 ```
 
 #### Example Response
@@ -366,7 +366,7 @@ Returns a random **GIF/image URL** (animated meme/reaction images from Tenor).
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/jomokimg"
+curl "https://twaryapix.vercel.app//api/jomokimg"
 ```
 
 #### Example Response
@@ -413,7 +413,7 @@ Returns a random **"papkitsu" image URL** — a curated collection of cute/aesth
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/papkitsu"
+curl "https://twaryapix.vercel.app//api/papkitsu"
 ```
 
 ---
@@ -456,11 +456,11 @@ Apply a visual effect to any remote image.
 
 ```bash
 # Apply grayscale
-curl "https://your-domain.vercel.app/api/imgmanip?url=https://example.com/photo.jpg&effect=grayscale" \
+curl "https://twaryapix.vercel.app//api/imgmanip?url=https://example.com/photo.jpg&effect=grayscale" \
   --output result.png
 
 # Apply sepia
-curl "https://your-domain.vercel.app/api/imgmanip?url=https://example.com/photo.jpg&effect=sepia" \
+curl "https://twaryapix.vercel.app//api/imgmanip?url=https://example.com/photo.jpg&effect=sepia" \
   --output result.png
 ```
 
@@ -510,7 +510,7 @@ Places your avatar and a target person's image onto a **"crush"** meme template.
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/crush?avatar=https://example.com/me.png&target=https://example.com/crush.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/crush?avatar=https://example.com/me.png&target=https://example.com/crush.png" \
   --output crush.png
 ```
 
@@ -534,7 +534,7 @@ Places an avatar into a **"garbage"** meme template (circular crop).
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/garbage?avatar=https://example.com/avatar.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/garbage?avatar=https://example.com/avatar.png" \
   --output garbage.png
 ```
 
@@ -558,7 +558,7 @@ Composites an avatar onto a **"trash"** template with a blur effect applied to t
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/trash?avatar0=https://example.com/avatar.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/trash?avatar0=https://example.com/avatar.png" \
   --output trash.png
 ```
 
@@ -583,7 +583,7 @@ Generates a **hug** meme — places two avatars side by side in circular frames 
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/hug?avatar=https://example.com/me.png&target=https://example.com/friend.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/hug?avatar=https://example.com/me.png&target=https://example.com/friend.png" \
   --output hug.png
 ```
 
@@ -608,7 +608,7 @@ Places two avatars into a **"kita bestie"** (we're besties) friendship template 
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/kitabestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/kitabestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \
   --output kitabestie.png
 ```
 
@@ -633,7 +633,7 @@ Same layout as `kitabestie` but uses a different **"we're bestie"** template art
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/werebestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/werebestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \
   --output werebestie.png
 ```
 
@@ -655,7 +655,7 @@ Composites a small avatar onto a specific meme template. Avatar is resized to **
 #### Example Request
 
 ```bash
-curl "https://your-domain.vercel.app/api/imagemanip/hitler?avatar=https://example.com/avatar.png" \
+curl "https://twaryapix.vercel.app//api/imagemanip/hitler?avatar=https://example.com/avatar.png" \
   --output result.png
 ```
 
@@ -707,7 +707,7 @@ const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
 })
 
-const BASE_URL = 'https://your-domain.vercel.app'
+const BASE_URL = 'https://twaryapix.vercel.app/'
 
 client.once('ready', () => {
   console.log(`✅ Bot online as ${client.user.tag}`)
