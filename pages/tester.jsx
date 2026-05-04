@@ -78,6 +78,7 @@ const ENDPOINTS = [
   { label: '/gombal', path: '/v1/text/gombal', desc: 'Pickup lines' },
   { label: '/bible', path: '/v1/text/bible', desc: 'Bible verses' },
   { label: '/jokereceh', path: '/v1/text/jokereceh', desc: 'Dad Joke' },
+];
 
 const BASE_URL = 'https://apitwary.vercel.app'
 const SAMPLES = [
