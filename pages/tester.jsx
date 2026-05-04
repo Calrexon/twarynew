@@ -21,19 +21,7 @@ const EFFECTS = [
 
 const OVERLAYS = [
   {
-    value: 'hitler', label: 'Hitler', endpoint: '/api/imagemanip/hitler',
-    mode: 'single', params: ['avatar'],
-    inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
-    desc: 'Hitler meme template', note: '140×140 avatar at position (46, 43)',
-  },
-  {
-    value: 'trash', label: 'Trash', endpoint: '/api/imagemanip/trash',
-    mode: 'single', params: ['avatar0'],
-    inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
-    desc: 'Trash meme template', note: '140×140 avatar at position (480, 0)',
-  },
-  {
-    value: 'crush', label: 'Crush', endpoint: '/api/imagemanip/crush',
+    value: 'crush', label: 'Crush', endpoint: '/v1/imagemanip/crush',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -42,7 +30,7 @@ const OVERLAYS = [
     desc: 'Crush meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'hug', label: 'Hug', endpoint: '/api/imagemanip/hug',
+    value: 'hug', label: 'Hug', endpoint: '/v1/imagemanip/hug',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -51,7 +39,7 @@ const OVERLAYS = [
     desc: 'Hug meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'werebestie', label: 'Were Bestie', endpoint: '/api/imagemanip/werebestie',
+    value: 'werebestie', label: 'Were Bestie', endpoint: '/v1/imagemanip/werebestie',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -60,7 +48,7 @@ const OVERLAYS = [
     desc: 'Were Bestie meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'kitabestie', label: 'Kitabestie', endpoint: '/api/imagemanip/kitabestie',
+    value: 'kitabestie', label: 'Kitabestie', endpoint: '/v1/imagemanip/kitabestie',
     mode: 'dual', params: ['avatar', 'target'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -69,13 +57,13 @@ const OVERLAYS = [
     desc: 'Kitabestie meme template', note: 'Avatar (circle) at (405, 50) · Target at (125, 493)',
   },
   {
-    value: 'garbage', label: 'Garbage', endpoint: '/api/imagemanip/garbage',
+    value: 'garbage', label: 'Garbage', endpoint: '/v1/imagemanip/garbage',
     mode: 'single', params: ['avatar'],
     inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
     desc: 'Garbage meme template', note: '250×250 avatar at position (55, 70)',
   },
   {
-    value: 'ship', label: 'Ship', endpoint: '/api/imagemanip/ship',
+    value: 'ship', label: 'Ship', endpoint: '/v1/imagemanip/ship',
     mode: 'dual', params: ['avatar', 'target', 'percentage'],
     inputs: [
       { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
@@ -87,15 +75,11 @@ const OVERLAYS = [
 ]
 
 const ENDPOINTS = [
-  { label: '/papkitsu', path: '/api/papkitsu', desc: 'Kitsune photos' },
-  { label: '/quoteid', path: '/api/quoteid', desc: 'Motivational quotes' },
-  { label: '/gombal', path: '/api/gombal', desc: 'Pickup lines' },
-  { label: '/jokereceh', path: '/api/jokereceh', desc: 'Dad jokes' },
-  { label: '/quotedaily', path: '/api/quotedaily', desc: 'Daily quotes' },
-  { label: '/bible', path: '/api/bible', desc: 'Bible verses' },
-]
+  { label: '/gombal', path: '/v1/text/gombal', desc: 'Pickup lines' },
+  { label: '/bible', path: '/v1/text/bible', desc: 'Bible verses' },
+  { label: '/jokereceh', path: '/v1/text/jokereceh', desc: 'Dad Joke' },
 
-const BASE_URL = 'https://twaryapix.vercel.app'
+const BASE_URL = 'https://apitwary.vercel.app'
 const SAMPLES = [
   'https://i.pravatar.cc/300?img=1',
   'https://i.pravatar.cc/300?img=12',
@@ -435,7 +419,7 @@ function EffectTab() {
     setResult(null)
     setError('')
     
-    const apiUrl = `${BASE_URL}/api/imgmanip?url=${encodeURIComponent(url.trim())}&effect=${effect}`
+    const apiUrl = `${BASE_URL}/v1/imagemanip/imgrndm?url=${encodeURIComponent(url.trim())}&effect=${effect}`
     
     const img = new Image()
     const timeout = setTimeout(() => {
@@ -505,7 +489,7 @@ function EffectTab() {
           fontSize: '0.7rem',
           fontWeight: 700,
         }}>GET</span>
-        <code style={{ color: '#000' }}>/api/imgmanip?url={'{IMAGE_URL}'}&amp;effect={'{EFFECT}'}</code>
+        <code style={{ color: '#000' }}>/v1/imagemanip/imgrndm?url={'{IMAGE_URL}'}&amp;effect={'{EFFECT}'}</code>
       </div>
 
       <div style={{
