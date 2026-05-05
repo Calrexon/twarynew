@@ -17,10 +17,10 @@ const ENDPOINTS = [
   "author": string   // e.g. "Yesaya 41:10"
   "quotes": string   // the quote text
 }`,
-    exampleRequest: `curl "https://apitwary.vercel.app/api/bible"`,
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/bible"`,
     exampleResponse: `{
   "status": 200,
-  "end_point": "/api/bible",
+  "end_point": "/v1/bible",
   "method": "GET",
   "data": {
     "author": "Yesaya 41:10",
@@ -31,7 +31,7 @@ const ENDPOINTS = [
   {
     id: 'gombal',
     method: 'GET',
-    path: '/api/gombal',
+    path: '/v1/gombal',
     desc: 'Returns a random Indonesian pick-up line (gombal) — cheesy romantic one-liners',
     category: 'Text & Quotes',
     params: [
@@ -40,10 +40,10 @@ const ENDPOINTS = [
     responseSchema: `"data": {
   "gombal_wrd": string   // the pick-up line text
 }`,
-    exampleRequest: `curl "https://apitwary.vercel.app/api/gombal"`,
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/gombal"`,
     exampleResponse: `{
   "status": 200,
-  "end_point": "/api/gombal",
+  "end_point": "/v1/gombal",
   "method": "GET",
   "data": {
     "gombal_wrd": "Hari minggu itu weekend, tapi kalau cinta aku ke kamu tuh will never end."
@@ -53,7 +53,7 @@ const ENDPOINTS = [
   {
     id: 'jokereceh',
     method: 'GET',
-    path: '/api/jokereceh',
+    path: '/v1/jokereceh',
     desc: 'Returns a random Indonesian "receh" joke — corny, pun-style humor',
     category: 'Text & Quotes',
     params: [
@@ -62,10 +62,10 @@ const ENDPOINTS = [
     responseSchema: `"data": {
   "jokerecehl": string   // the joke text
 }`,
-    exampleRequest: `curl "https://apitwary.vercel.app/api/jokereceh"`,
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/jokereceh"`,
     exampleResponse: `{
   "status": 200,
-  "end_point": "/api/jokereceh",
+  "end_point": "/v1/jokereceh",
   "method": "GET",
   "data": {
     "jokerecehl": "Barusan saya ke apotek beli obat tidur, pas pulang saya bawa nya pelan pelan, takut obatnya bangun xixixi"
@@ -75,7 +75,7 @@ const ENDPOINTS = [
   {
     id: 'jomokimg',
     method: 'GET',
-    path: '/api/jomokimg',
+    path: '/v1/jomokimg',
     desc: 'Returns a random GIF/meme image URL from Tenor',
     category: 'Fun / Media',
     params: [
@@ -84,10 +84,10 @@ const ENDPOINTS = [
     responseSchema: `"data": {
   "image_url": string   // direct GIF or image URL
 }`,
-    exampleRequest: `curl "https://apitwary.vercel.app/api/jomokimg"`,
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/jomokimg"`,
     exampleResponse: `{
   "status": 200,
-  "end_point": "/api/jomokimg",
+  "end_point": "/v1/jomokimg",
   "method": "GET",
   "data": {
     "image_url": "https://tenor.com/bgD33VDFqZ9.gif"
@@ -97,7 +97,7 @@ const ENDPOINTS = [
   {
     id: 'imgmanip',
     method: 'GET',
-    path: '/api/imgmanip',
+    path: '/v1/imgrndm',
     desc: 'Apply a visual effect to any remote image · Returns image/png',
     category: 'Image Manipulation',
     params: [
@@ -105,7 +105,7 @@ const ENDPOINTS = [
       { name: 'effect', type: 'string', required: false, default: 'grayscale', desc: 'Effect to apply (see below)' }
     ],
     effects: ['grayscale', 'blur', 'flip', 'flop', 'negate', 'sepia', 'rotate90', 'rotate180', 'pixelate'],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imgmanip?url=https://example.com/photo.jpg&effect=sepia" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip?url=https://example.com/photo.jpg&effect=sepia" \\
   --output result.png`,
     exampleResponse: `{
   "status": 400,
@@ -116,71 +116,71 @@ const ENDPOINTS = [
   {
     id: 'crush',
     method: 'GET',
-    path: '/api/imagemanip/crush',
+    path: '/v1/imgmanip/crush',
     desc: 'Places two avatars onto a "crush" meme template · Canvas: 600×873 px',
     category: 'Image Overlays',
     params: [
       { name: 'avatar', type: 'string (URL)', required: true, default: '—', desc: "Main user's avatar (shown in the circle)" },
       { name: 'target', type: 'string (URL)', required: true, default: '—', desc: "Crush's image (shown on main panel)" }
     ],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imagemanip/crush?avatar=https://example.com/me.png&target=https://example.com/crush.png" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip/crush?avatar=https://example.com/me.png&target=https://example.com/crush.png" \\
   --output crush.png`
   },
   {
     id: 'garbage',
     method: 'GET',
-    path: '/api/imagemanip/garbage',
+    path: '/v1/imgmanip/garbage',
     desc: 'Places an avatar into a "garbage" meme template · Canvas: 600×600 px',
     category: 'Image Overlays',
     params: [
       { name: 'avatar', type: 'string (URL)', required: true, default: '—', desc: 'URL of the avatar image' }
     ],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imagemanip/garbage?avatar=https://example.com/avatar.png" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip/garbage?avatar=https://example.com/avatar.png" \\
   --output garbage.png`
   },
   {
     id: 'hug',
     method: 'GET',
-    path: '/api/imagemanip/hug',
+    path: '/v1/imgmanip/hug',
     desc: 'Two avatars in circular frames on a hug template · Canvas: 250×232 px',
     category: 'Image Overlays',
     params: [
       { name: 'avatar', type: 'string (URL)', required: true, default: '—', desc: "First person's avatar (left circle)" },
       { name: 'target', type: 'string (URL)', required: true, default: '—', desc: "Second person's avatar (right circle)" }
     ],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imagemanip/hug?avatar=https://example.com/me.png&target=https://example.com/friend.png" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip/hug?avatar=https://example.com/me.png&target=https://example.com/friend.png" \\
   --output hug.png`
   },
   {
     id: 'kitabestie',
     method: 'GET',
-    path: '/api/imagemanip/kitabestie',
+    path: '/v1/imgmanip/kitabestie',
     desc: '"Kita bestie" friendship template with two circular frames · Canvas: 736×752 px',
     category: 'Image Overlays',
     params: [
       { name: 'avatar', type: 'string (URL)', required: true, default: '—', desc: "First person's avatar (left circle)" },
       { name: 'target', type: 'string (URL)', required: true, default: '—', desc: "Second person's avatar (right circle)" }
     ],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imagemanip/kitabestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip/kitabestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \\
   --output kitabestie.png`
   },
   {
     id: 'werebestie',
     method: 'GET',
-    path: '/api/imagemanip/werebestie',
+    path: '/v1/imgmanip/werebestie',
     desc: 'Alternative "we\'re bestie" template artwork · Canvas: 736×752 px',
     category: 'Image Overlays',
     params: [
       { name: 'avatar', type: 'string (URL)', required: true, default: '—', desc: "First person's avatar (left circle)" },
       { name: 'target', type: 'string (URL)', required: true, default: '—', desc: "Second person's avatar (right circle)" }
     ],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imagemanip/werebestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip/werebestie?avatar=https://example.com/me.png&target=https://example.com/bestie.png" \\
   --output werebestie.png`
   },
   {
     id: 'ship',
     method: 'GET',
-    path: '/api/imagemanip/ship',
+    path: '/v1/imgmanip/ship',
     desc: 'Composites two avatars on a "ship" template with optional love percentage · Canvas: 752×752 px',
     category: 'Image Overlays',
     params: [
@@ -188,7 +188,7 @@ const ENDPOINTS = [
       { name: 'target', type: 'string (URL)', required: true, default: '—', desc: "Second person's avatar (right circle)" },
       { name: 'percentage', type: 'string', required: false, default: '—', desc: 'Love percentage (1–100), "random", or omit to hide' }
     ],
-    exampleRequest: `curl "https://apitwary.vercel.app/api/imagemanip/ship?avatar=https://example.com/a.png&target=https://example.com/b.png&percentage=80" \\
+    exampleRequest: `curl "https://apitwary.sytes.net/v1/imgmanip/ship?avatar=https://example.com/a.png&target=https://example.com/b.png&percentage=80" \\
   --output ship.png`
   }
 ]
@@ -200,12 +200,12 @@ const SIDEBAR_ITEMS = [
 ]
 
 const SIDEBAR_ENDPOINTS = [
-  { label: '/api/bible', id: 'bible', color: '#7c6fef' },
-  { label: '/api/gombal', id: 'gombal', color: '#f472b6' },
-  { label: '/api/jokereceh', id: 'jokereceh', color: '#f97316' },
-  { label: '/api/jomokimg', id: 'jomokimg', color: '#5eead4' },
-  { label: '/api/imgmanip', id: 'imgmanip', color: '#5eead4' },
-  { label: '/api/imagemanip/crush', id: 'crush', color: '#f472b6' },
+  { label: '/v1/bible', id: 'bible', color: '#7c6fef' },
+  { label: '/v1/gombal', id: 'gombal', color: '#f472b6' },
+  { label: '/v1/jokereceh', id: 'jokereceh', color: '#f97316' },
+  { label: '/v1/jomokimg', id: 'jomokimg', color: '#5eead4' },
+  { label: '/v1/imgrndm', id: 'imgmanip', color: '#5eead4' },
+  { label: '/v1/imagemanip/crush', id: 'crush', color: '#f472b6' },
   { label: '/api/imagemanip/garbage', id: 'garbage', color: '#f97316' },
   { label: '/api/imagemanip/hug', id: 'hug', color: '#f472b6' },
   { label: '/api/imagemanip/kitabestie', id: 'kitabestie', color: '#7c6fef' },
@@ -235,7 +235,7 @@ export default function Docs() {
 
   const copyBaseUrl = async () => {
     try {
-      await navigator.clipboard.writeText('https://apitwary.vercel.app')
+      await navigator.clipboard.writeText('https://apitwary.sytes.net')
       setCopiedBaseUrl(true)
       setTimeout(() => setCopiedBaseUrl(false), 2000)
     } catch (err) {
@@ -1018,7 +1018,7 @@ export default function Docs() {
 
               <div className="base-url-box">
                 <span className="base-url-label">Base URL</span>
-                <code className="base-url-value">https://apitwary.vercel.app</code>
+                <code className="base-url-value">https://apitwary.sytes.net</code>
                 <button className="copy-btn" onClick={copyBaseUrl}>
                   {copiedBaseUrl ? '✓ Copied!' : '📋 Copy'}
                 </button>
@@ -1029,27 +1029,27 @@ export default function Docs() {
                 <div className="overview-card">
                   <p className="overview-card-title" style={{ color: '#7c6fef' }}>Text & Quotes</p>
                   <div className="overview-routes">
-                    <span className="overview-route">/api/bible</span>
-                    <span className="overview-route">/api/gombal</span>
-                    <span className="overview-route">/api/jokereceh</span>
-                    <span className="overview-route">/api/jomokimg</span>
+                    <span className="overview-route">/v1/bible</span>
+                    <span className="overview-route">/v1/gombal</span>
+                    <span className="overview-route">/v1/jokereceh</span>
+                    <span className="overview-route">/v1/jomokimg</span>
                   </div>
                 </div>
                 <div className="overview-card">
                   <p className="overview-card-title" style={{ color: '#5eead4' }}>Image Manipulation</p>
                   <div className="overview-routes">
-                    <span className="overview-route">/api/imgmanip</span>
+                    <span className="overview-route">/v1/imgrndm</span>
                   </div>
                 </div>
                 <div className="overview-card">
                   <p className="overview-card-title" style={{ color: '#f472b6' }}>Image Overlays</p>
                   <div className="overview-routes">
-                    <span className="overview-route">/api/imagemanip/crush</span>
-                    <span className="overview-route">/api/imagemanip/garbage</span>
-                    <span className="overview-route">/api/imagemanip/hug</span>
-                    <span className="overview-route">/api/imagemanip/kitabestie</span>
-                    <span className="overview-route">/api/imagemanip/werebestie</span>
-                    <span className="overview-route">/api/imagemanip/ship</span>
+                    <span className="overview-route">/v1/imagemanip/crush</span>
+                    <span className="overview-route">/v1/imagemanip/garbage</span>
+                    <span className="overview-route">/v1/imagemanip/hug</span>
+                    <span className="overview-route">/v1/imagemanip/kitabestie</span>
+                    <span className="overview-route">/v1/imagemanip/werebestie</span>
+                    <span className="overview-route">/v1/imagemanip/ship</span>
                   </div>
                 </div>
                 <div className="overview-card">
@@ -1078,7 +1078,7 @@ export default function Docs() {
               </div>
               <div className="tip tip-info">
                 <span className="tip-icon">ℹ</span>
-                <span><strong>Image endpoints</strong> (<code>/api/imgmanip</code> and all <code>/api/imagemanip/*</code>) return a raw <code>image/png</code> binary — no JSON wrapper.</span>
+                <span><strong>Image endpoints</strong> (<code>/v1/imgrndm</code> and all <code>/v1/imagemanip/*</code>) return a raw <code>image/png</code> binary — no JSON wrapper.</span>
               </div>
             </section>
 
@@ -1251,7 +1251,7 @@ export default function Docs() {
                 <div className="code-header"><span className="code-lang">JSON</span></div>
                 <pre>{`{
   "status": 400,
-  "end_point": "/api/<endpoint>",
+  "end_point": "/v1/<endpoint>",
   "error": "Human-readable error message"
 }`}</pre>
               </div>
@@ -1259,32 +1259,6 @@ export default function Docs() {
             </section>
 
             <hr />
-
-            {/* NOTES */}
-            <section id="notes">
-              <p className="section-eyebrow" style={{ background: '#fff9eb', color: '#eab308' }}>Reference</p>
-              <h2>Notes & Tips</h2>
-
-              <h3>URL encoding</h3>
-              <p>Always <code>encodeURIComponent()</code> when passing image URLs as query parameters. The API handles both encoded and plain URLs, but encoding is the safer choice.</p>
-
-              <h3>CORS</h3>
-              <p>All endpoints return <code>Access-Control-Allow-Origin: *</code>, so they're safe to call from any frontend or bot environment.</p>
-
-              <h3>Caching</h3>
-              <p>Image overlay and manipulation responses include <code>Cache-Control: public, max-age=3600</code>. Generated images are cached for 1 hour per unique URL by any caching proxy or CDN in front of the API.</p>
-
-              <h3>Rate limiting</h3>
-              <p>No built-in rate limiting. If you expose the API publicly, consider adding one at the Elysia.js middleware level.</p>
-
-              <h3>Template assets</h3>
-              <p>The overlay endpoints depend on template images stored in <code>public/assets/</code>. Ensure these files are committed and deployed alongside the code.</p>
-
-              <div className="tip tip-info">
-                <span className="tip-icon">ℹ</span>
-                <span>Built with <strong>Elysia.js</strong> · Images processed with <strong>Sharp</strong> & <strong>Canvas</strong></span>
-              </div>
-            </section>
           </main>
         </div>
 
