@@ -80,7 +80,7 @@ const ENDPOINTS = [
   { label: '/jokereceh', path: '/v1/text/jokereceh', desc: 'Dad Joke' },
 ];
 
-const BASE_URL = 'https://apitwary.vercel.app'
+const BASE_URL = 'https://apitwary.sytes.net'
 const SAMPLES = [
   'https://i.pravatar.cc/300?img=1',
   'https://i.pravatar.cc/300?img=12',
