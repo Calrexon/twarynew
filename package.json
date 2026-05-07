@@ -19,6 +19,8 @@
     "jimp": "^1.6.1",
     "lucide-react": "^0.322.0",
     "next": "14.1.4",
+    "next-seo": "^7.2.0",
+    "next-sitemap": "^4.2.3",
     "postcss": "^8.4.21",
     "react": "18.2.0",
     "react-dom": "18.2.0",

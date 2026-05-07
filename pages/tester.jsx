@@ -71,6 +71,15 @@ const OVERLAYS = [
       { label: 'Percentage', placeholder: '1-100, "random", or empty to hide', optional: true, type: 'text' },
     ],
     desc: 'Love meter with ships', note: '73×41 image at (691, 99). Use single image for self-ship.',
+  },
+  {
+    value: 'chain', label: 'Chain', endpoint: '/v1/imagemanip/chain',
+    mode: 'dual', params: ['avatar', 'target'],
+    inputs: [
+      { label: 'Your Avatar URL', placeholder: 'https://example.com/avatar.jpg' },
+      { label: 'Target URL', placeholder: 'https://example.com/target.jpg' },
+    ],
+    desc: 'Chain you with someone', note: '736 image at (0, 0).',
   }
 ]
 
