@@ -2,214 +2,104 @@ import '../styles/globals.css'
 import { Toaster } from 'react-hot-toast'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import { DefaultSeo, NextSeo } from 'next-seo'
-import { useEffect } from 'react'
-
-// Default SEO Configuration
-const DEFAULT_SEO = {
-  title: 'Twaryapi - Jokes, Rizz Lines & Image Fun Generator',
-  description: 'Your ultimate fun destination! Get hilarious jokes, smooth rizz lines, random memes, and fun image generators. Updated daily with fresh content to keep you entertained!',
-  canonical: 'https://twaryapix.vercel.app/',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://twaryapix.vercel.app/',
-    siteName: 'Twaryapi',
-    title: 'Twaryapi - Jokes, Rizz Lines & Image Fun Generator',
-    description: 'Your ultimate fun destination! Get hilarious jokes, smooth rizz lines, random memes, and fun image generators. Updated daily with fresh content!',
-    images: [
-      {
-        url: 'https://dc.missuo.ru/file/1501763113442087002',
-        width: 1200,
-        height: 630,
-        alt: 'Twaryapi - Fun Content Generator',
-      }
-    ],
-  },
-  twitter: {
-    handle: '@therealrein_',
-    site: '@therealrein_',
-    cardType: 'summary_large_image',
-  },
-  additionalMetaTags: [
-    {
-      name: 'keywords',
-      content: 'jokes generator, rizz lines, funny content, meme generator, image fun, random jokes, pickup lines, fun api, entertainment, humor, dad jokes, clean jokes'
-    },
-    {
-      name: 'author',
-      content: 'Natan'
-    },
-    {
-      name: 'viewport',
-      content: 'width=device-width, initial-scale=1.0'
-    },
-    {
-      name: 'robots',
-      content: 'index, follow'
-    },
-    {
-      name: 'googlebot',
-      content: 'index, follow'
-    },
-    {
-      name: 'rating',
-      content: 'General'
-    },
-    {
-      name: 'revisit-after',
-      content: '1 days'
-    }
-  ],
-  additionalLinkTags: [
-    {
-      rel: 'apple-touch-icon',
-      sizes: '180x180',
-      href: '/favicon/apple-touch-icon.png'
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '32x32',
-      href: '/favicon/favicon-32x32.png'
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '16x16',
-      href: '/favicon/favicon-16x16.png'
-    },
-    {
-      rel: 'manifest',
-      href: '/favicon/site.webmanifest'
-    },
-    {
-      rel: 'shortcut icon',
-      href: '/favicon/favicon.ico'
-    },
-    {
-      rel: 'canonical',
-      href: 'https://twaryapix.vercel.app/'
-    }
-  ]
-};
 
 export default function App({ Component, pageProps }) {
-  const router = useRouter();
+  const router = useRouter()
+  
+  const title = "TwaryAPI - Free Fun APIs: Jokes, Pickup Lines, Bible, Slap Images & More"
+  const description = "Lightweight and free APIs for developers: random jokes, pickup lines (gombal), bible verses, slap/hug/kiss images. No API key needed, just call and get JSON response instantly."
+  const siteUrl = "https://twaryapix.vercel.app"
+  const ogImage = `${siteUrl}/og-image.jpg`
 
-  // Structured data for rich results
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'FunHub',
-    description: 'Your ultimate fun destination! Get hilarious jokes, smooth rizz lines, random memes, and fun image generators.',
-    url: 'https://twaryapix.vercel.app/',
-    applicationCategory: 'EntertainmentApplication',
-    operatingSystem: 'All',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD'
-    },
-    author: {
-      '@type': 'Organization',
-      name: 'Natan',
-      url: 'https://github.com/Natan'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '1250'
-    }
-  };
-
-  // Track page views for analytics (optional)
-  useEffect(() => {
-    const handleRouteChange = (url) => {
-      // Add your analytics here (Google Analytics, etc.)
-      if (typeof window !== 'undefined' && window.gtag) {
-        window.gtag('config', 'YOUR-GA-ID', {
-          page_path: url,
-        });
-      }
-    };
-
-    router.events.on('routeChangeComplete', handleRouteChange);
-    return () => {
-      router.events.off('routeChangeComplete', handleRouteChange);
-    };
-  }, [router.events]);
+  // Dynamic title per page
+  const pageTitle = pageProps?.title 
+    ? `${pageProps.title} - TwaryAPI` 
+    : title
 
   return (
     <>
-      <DefaultSeo {...DEFAULT_SEO} />
-      
       <Head>
         {/* Primary Meta Tags */}
-        <meta charSet="UTF-8" />
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+        <title>{pageTitle}</title>
+        <meta name="title" content={pageTitle} />
+        <meta name="description" content={description} />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="author" content="TwaryAPI" />
+        <meta name="language" content="English" />
         
-        {/* Structured Data */}
+        {/* Open Graph / Facebook / WA */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${siteUrl}${router.asPath}`} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="TwaryAPI" />
+        <meta property="og:locale" content="en_US" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@twaryapi" />
+        <meta name="twitter:url" content={`${siteUrl}${router.asPath}`} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        
+        {/* Canonical URL */}
+        <link rel="canonical" href={`${siteUrl}${router.asPath}`} />
+        
+        {/* Keywords */}
+        <meta name="keywords" content="free api, rest api, jokes api, pickup lines api, gombal api, bible verses api, slap image generator, meme api, fun api, no auth api, twaryapi, api for developers, sholat api, random image api" />
+        
+        {/* Additional SEO */}
+        <meta name="theme-color" content="#6366f1" />
+        <meta name="application-name" content="TwaryAPI" />
+        
+        {/* Favicon */}
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+        <link rel="manifest" href="/favicon/site.webmanifest" />
+        <link rel="shortcut icon" href="/favicon/favicon.ico" />
+        
+        {/* Schema.org JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "TwaryAPI",
+              "alternateName": "Twary API",
+              "url": siteUrl,
+              "description": description,
+              "inLanguage": "en",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": `${siteUrl}/search?q={search_term_string}`
+                },
+                "query-input": "required name=search_term_string"
+              }
+            })
+          }}
         />
-
-        {/* Preconnect to API domains for faster loading */}
-        <link rel="preconnect" href="https://apitwary.sytes.net" />
-        <link rel="dns-prefetch" href="https://apitwary.sytes.net" />
-
-        {/* PWA Related */}
-        <meta name="theme-color" content="#6C5CE7" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Twaryapi" />
-        
-        {/* Language & Region */}
-        <meta httpEquiv="content-language" content="en" />
-        <meta name="language" content="English" />
-        <meta name="geo.region" content="US" />
-        <meta name="geo.placename" content="United States" />
       </Head>
 
       <Toaster 
         position="top-right" 
         reverseOrder={false}
         toastOptions={{
-          duration: 3000,
           style: {
-            background: '#363636',
-            color: '#fff',
-            fontSize: '16px',
-          },
-          success: {
-            iconTheme: {
-              primary: '#6C5CE7',
-              secondary: '#fff',
-            },
+            background: '#1f2937',
+            color: '#f9fafb',
+            borderRadius: '12px',
           },
         }}
       />
-      
-      {/* Schema.org BreadcrumbList for navigation */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Home',
-                item: 'https://twaryapix.vercel.app/'
-              }
-            ]
-          })
-        }}
-      />
-
       <Component {...pageProps} />
     </>
   )
