@@ -80,7 +80,19 @@ const OVERLAYS = [
       { label: 'Target URL', placeholder: 'https://example.com/target.jpg' },
     ],
     desc: 'Chain you with someone', note: '736 image at (0, 0).',
-  }
+  },
+  {
+    value: 'mywife', label: 'My Wife', endpoint: '/v1/imagemanip/mywife',
+    mode: 'single', params: ['avatar'],
+    inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
+    desc: 'MyWife meme template', note: '250×250 avatar at position (55, 70)',
+  },
+  {
+    value: 'flower', label: 'Flower', endpoint: '/v1/imagemanip/flower',
+    mode: 'single', params: ['avatar'],
+    inputs: [{ label: 'Avatar URL', placeholder: 'https://example.com/avatar.jpg' }],
+    desc: 'Eminem Flower template', note: '250×250 avatar at position (55, 70)',
+  },
 ]
 
 const ENDPOINTS = [
